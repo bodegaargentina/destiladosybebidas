@@ -17,7 +17,7 @@
   --img-ratio:2/3; --display:'Archivo',sans-serif; --text:'Figtree',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{background:var(--cream);color:var(--ink);font-family:var(--text);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:var(--display);color:var(--brand);font-weight:600;line-height:1.15;letter-spacing:-.01em}
 a{color:inherit}
@@ -42,12 +42,12 @@ a{color:inherit}
 #age-blocked{display:none}
 #age-blocked.show{display:block}
 #age-blocked h2{font-size:1.8rem;margin-bottom:10px}
-body.locked>header,body.locked>section,body.locked>main,body.locked>footer,body.locked>.side-bottle{display:none}
+body.locked>header,body.locked>section,body.locked>main,body.locked>footer{display:none}
 
 /* Cabecera */
 header{position:sticky;top:0;z-index:100;background:rgba(243,234,211,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(45,106,140,.25)}
-.head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 24px;max-width:1180px;margin:0 auto}
-.logo{display:block;height:54px;width:auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 24px;max-width:1180px;margin:0 auto}
+.logo{display:block;height:90px;width:auto}
 nav{display:flex;gap:30px}
 nav a{text-decoration:none;color:var(--brand);font-weight:500;font-size:.95rem;letter-spacing:.04em;padding:4px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
 nav a:hover{border-color:var(--brand)}
@@ -147,7 +147,7 @@ section{position:relative}
 
 /* Footer */
 footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px 24px 34px}
-.foot-logo{height:80px;width:auto;margin:0 auto 14px;display:block;filter:brightness(0) invert(.93) sepia(.25)}
+.foot-logo{height:130px;width:auto;margin:0 auto 18px;display:block;background:var(--cream);padding:12px 20px;border-radius:4px}
 .foot-tag{font-family:var(--display);font-size:1.3rem;margin:10px 0 6px}
 .foot-loc{opacity:.85;font-size:.95rem}
 .foot-links{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:28px 0}
@@ -156,24 +156,17 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
 .foot-meta{font-size:.82rem;opacity:.7;border-top:1px solid rgba(243,234,211,.25);padding-top:22px;margin-top:34px}
 .responsible{font-size:.8rem;opacity:.75;margin-top:8px}
 
-/* Botella lateral */
-.side-bottle{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:400;pointer-events:none}
-.side-bottle svg{width:70px;height:auto;overflow:visible}
-.spill{opacity:0}
-.spill.on{animation:fall 1.3s ease-in infinite}
-@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(55px);opacity:0}}
-
 /* WhatsApp */
 .wa{position:fixed;bottom:24px;right:24px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:500;transition:transform .2s}
 .wa:hover{transform:scale(1.08)}
 .wa svg{width:32px;height:32px;fill:#fff}
 
-@media(max-width:1100px){.products{grid-template-columns:repeat(2,1fr)}.pillars{grid-template-columns:repeat(2,1fr);row-gap:34px}.side-bottle{display:none}}
+@media(max-width:1100px){.products{grid-template-columns:repeat(2,1fr)}.pillars{grid-template-columns:repeat(2,1fr);row-gap:34px}}
 @media(max-width:800px){
   .sec{padding:70px 0}
   .about{grid-template-columns:1fr;gap:26px}
   nav{gap:16px}nav a{font-size:.85rem}
-  .logo{height:44px}
+  .logo{height:68px}
   .hero .wrap{padding-top:70px;padding-bottom:70px}
   .boxes{grid-template-columns:1fr}.box+.box{border-left:0;border-top:1px solid var(--brand)}
 }
@@ -184,7 +177,7 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
   .pillars{grid-template-columns:1fr}
   .wa{bottom:18px;right:18px;width:54px;height:54px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}.spill.on{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 </style>
 </head>
 <body class="locked">
@@ -201,18 +194,6 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
     </div>
     <div id="age-blocked"><h2>Acceso restringido</h2><p>Lo sentimos, este sitio es exclusivo para mayores de 18 años.</p></div>
   </div>
-</div>
-
-<div class="side-bottle" aria-hidden="true">
-  <svg viewBox="0 0 200 460" xmlns="http://www.w3.org/2000/svg">
-    <defs><clipPath id="bc"><path d="M78,10 L122,10 L122,55 L152,100 Q158,108 158,120 L158,375 Q158,392 141,392 L59,392 Q42,392 42,375 L42,120 Q42,108 48,100 L78,55 Z"/></clipPath></defs>
-    <rect id="liq" x="0" y="392" width="200" height="0" fill="#2D6A8C" clip-path="url(#bc)"/>
-    <path d="M78,10 L122,10 L122,55 L152,100 Q158,108 158,120 L158,375 Q158,392 141,392 L59,392 Q42,392 42,375 L42,120 Q42,108 48,100 L78,55 Z" fill="none" stroke="#2D6A8C" stroke-width="6" stroke-linejoin="round"/>
-    <rect x="82" y="0" width="36" height="14" rx="3" fill="#2D6A8C"/>
-    <circle class="spill" cx="100" cy="18" r="4" fill="#2D6A8C"/>
-    <circle class="spill" cx="100" cy="18" r="3.5" fill="#2D6A8C" style="animation-delay:.45s"/>
-    <circle class="spill" cx="100" cy="18" r="3" fill="#2D6A8C" style="animation-delay:.9s"/>
-  </svg>
 </div>
 
 <header>
@@ -405,20 +386,6 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
     document.getElementById('age-question').style.display='none';
     document.getElementById('age-blocked').classList.add('show');
   });
-
-  // Botella que se llena con el scroll
-  var liq=document.getElementById('liq'), spills=document.querySelectorAll('.spill');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function update(){
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    var p=reduce?1:Math.min(Math.max(window.scrollY/(max*0.55||1),0),1);
-    var h=392*p;
-    liq.setAttribute('y',392-h);liq.setAttribute('height',h);
-    spills.forEach(function(s){s.classList.toggle('on',p>0.97&&!reduce)});
-  }
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update);
-  update();
 })();
 </script>
 </body>
