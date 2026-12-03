@@ -14,7 +14,7 @@
   --brand:#2D6A8C; --brand-dk:#14455F; --ink:#12384F;
   --sky:#A8D0D8; --sage:#6E9E8B; --kraft:#D9A968;
   --dry-bg:#CFE3E8; --sage-bg:#CFE2D6; --kraft-bg:#EBD6B2; --blue-bg:#BCD5E3;
-  --display:'Archivo',sans-serif; --text:'Figtree',sans-serif;
+  --img-ratio:2/3; --display:'Archivo',sans-serif; --text:'Figtree',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -82,13 +82,14 @@ section{position:relative}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .card{background:var(--paper);border:1px solid rgba(45,106,140,.3);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,69,95,.16)}
-.card-img{height:320px;display:flex;align-items:flex-end;justify-content:center;padding:22px 20px 0;position:relative}
-.card-img img{max-height:100%;max-width:100%;object-fit:contain}
+/* Todas las fotos de producto: mismo marco 2:3 (1024x1536). Se recortan al centro, sea cual sea su tamaño. */
+.card-img{aspect-ratio:var(--img-ratio);position:relative;overflow:hidden;display:block}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1}
 .dry .card-img{background:var(--dry-bg)}
 .pink .card-img{background:var(--sage-bg)}
 .ginger .card-img{background:var(--kraft-bg)}
 .exp .card-img{background:var(--blue-bg)}
-.badge{position:absolute;top:14px;right:14px;background:var(--brand);color:var(--cream);font-size:.78rem;font-weight:500;padding:4px 12px;border-radius:20px}
+.badge{z-index:2;position:absolute;top:14px;right:14px;background:var(--brand);color:var(--cream);font-size:.78rem;font-weight:500;padding:4px 12px;border-radius:20px}
 .card-body{padding:26px 24px 24px;display:flex;flex-direction:column;flex:1}
 .card-body h3{font-size:1.3rem;margin-bottom:10px}
 .card-body p{font-size:.95rem;flex:1;margin-bottom:20px}
@@ -117,8 +118,6 @@ section{position:relative}
 .merch .products{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1100px){.merch .products{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.merch .products{grid-template-columns:1fr}}
-.merch .card-img{height:320px;padding:0;overflow:hidden}
-.merch .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none;z-index:1}
 .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:.85rem;font-weight:500;color:var(--brand-dk);opacity:.65;border:1.5px dashed rgba(20,69,95,.4);margin:14px}
 .m5{background:var(--blue-bg)}.m6{background:#DADBDC}
 .m1{background:var(--dry-bg)}.m2{background:var(--blue-bg)}.m3{background:var(--sage-bg)}.m4{background:var(--kraft-bg)}
@@ -180,7 +179,8 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
 }
 @media(max-width:600px){
   .head{flex-direction:column;gap:6px;padding:10px 16px}
-  .products{grid-template-columns:1fr}
+  .products{grid-template-columns:1fr;justify-items:center}
+  .card{width:100%;max-width:380px}
   .pillars{grid-template-columns:1fr}
   .wa{bottom:18px;right:18px;width:54px;height:54px}
 }
