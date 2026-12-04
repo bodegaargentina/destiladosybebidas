@@ -323,8 +323,8 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 
 <section class="sec builder" id="caja">
   <div class="wrap">
-    <div class="sec-head"><h2>Armá tu caja</h2><p>Elegí el tamaño, combiná sabores y mandanos el pedido.</p></div>
-    <div class="opts sizes"><button class="opt" data-size="4" aria-pressed="true">4 botellas</button><button class="opt" data-size="6" aria-pressed="false">6 botellas</button><button class="opt" data-size="8" aria-pressed="false">8 botellas</button></div>
+    <div class="sec-head"><h2>Armá tu caja</h2><p>Pedí de 1 a 3 botellas o armá una caja de 4, 6 u 8. Combiná sabores y mandanos el pedido.</p></div>
+    <div class="opts sizes"><button class="opt" data-size="1" aria-pressed="false">1 botella</button><button class="opt" data-size="2" aria-pressed="false">2 botellas</button><button class="opt" data-size="3" aria-pressed="false">3 botellas</button><button class="opt" data-size="4" aria-pressed="true">4 botellas</button><button class="opt" data-size="6" aria-pressed="false">6 botellas</button><button class="opt" data-size="8" aria-pressed="false">8 botellas</button></div>
     <div class="rows">
 <div class="row"><span>Dry Gin Contemporáneo</span><div class="qty" data-name="Dry Gin Contemporáneo"><button type="button" data-d="-1" aria-label="Quitar Dry Gin Contemporáneo">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar Dry Gin Contemporáneo">+</button></div></div>
 <div class="row"><span>Gin Pink</span><div class="qty" data-name="Gin Pink"><button type="button" data-d="-1" aria-label="Quitar Gin Pink">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar Gin Pink">+</button></div></div>
@@ -440,9 +440,9 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
     $('.qty').forEach(function(q){var n=+q.querySelector('output').value;total+=n;if(n)items.push(n+' x '+q.dataset.name)});
     $('.qty').forEach(function(q){var b=q.querySelectorAll('button');b[0].disabled=+q.querySelector('output').value===0;b[1].disabled=total>=size});
     var left=size-total, send=document.getElementById('send');
-    document.getElementById('status').textContent=left>0?'Te faltan '+left+(left===1?' botella':' botellas'):left<0?'Sacá '+(-left)+(left===-1?' botella':' botellas'):'¡Caja completa!';
+    document.getElementById('status').textContent=left>0?'Te faltan '+left+(left===1?' botella':' botellas'):left<0?'Sacá '+(-left)+(left===-1?' botella':' botellas'):(size<4?'¡Pedido listo!':'¡Caja completa!');
     send.setAttribute('aria-disabled',left!==0);
-    if(left===0)send.href=wa('Hola, quiero una caja de '+size+' botellas: '+items.join(', '));else send.removeAttribute('href');
+    if(left===0)send.href=wa('Hola, quiero '+(size<4?'':'una caja de ')+size+(size===1?' botella: ':' botellas: ')+items.join(', '));else send.removeAttribute('href');
   }
   $('.qty button').forEach(function(b){b.onclick=function(){var o=b.parentNode.querySelector('output');o.value=Math.max(0,+o.value+ +b.dataset.d);update()}});
   $('[data-size]').forEach(function(b){b.onclick=function(){press($('[data-size]'),b);size=+b.dataset.size;update()}});
