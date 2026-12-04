@@ -178,6 +178,44 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
   .wa{bottom:18px;right:18px;width:54px;height:54px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+/* Gins en pantalla grande, cómo servirlo y armá tu caja */
+nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
+.panel{min-height:calc(100vh - 102px);display:flex;align-items:center;padding:60px 0;color:#fff}
+.panel .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+.panel:nth-of-type(even) .shot{order:2}
+.shot{aspect-ratio:2/3;max-height:72vh;width:100%;max-width:420px;margin:0 auto;position:relative;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel h2{color:#fff;font-size:clamp(2.2rem,5.5vw,4.4rem);margin-bottom:18px}
+.panel p{font-size:1.1rem;max-width:46ch}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.tags span{border:1px solid rgba(255,255,255,.6);border-radius:30px;padding:5px 15px;font-size:.88rem}
+.meta{font-weight:600;margin-bottom:24px}
+.g-dry{background:linear-gradient(140deg,#357997,#12384F)}
+.g-pink{background:linear-gradient(140deg,#5F8F7D,#28493E)}
+.g-ginger{background:linear-gradient(140deg,#9A6B2D,#4F3310)}
+.g-exp{background:linear-gradient(140deg,#4E7690,#2B2F55)}
+.opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.opt{font:600 1rem var(--text);padding:15px 28px;background:var(--paper);color:var(--brand-dk);border:1.5px solid var(--brand);border-radius:2px;cursor:pointer}
+.opt:hover,.opt[aria-pressed="true"]{background:var(--brand);color:var(--cream)}
+.serve{background:var(--paper)}
+.recipes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.recipe{border-top:5px solid;background:var(--cream);padding:24px}
+.recipe h3{margin-bottom:10px;font-size:1.15rem}
+.builder{background:var(--brand-dk);color:var(--cream)}
+.builder h2{color:var(--cream)}
+.builder .opt[aria-pressed="true"]{background:var(--kraft);border-color:var(--kraft);color:var(--brand-dk)}
+.sizes{justify-content:flex-start;margin-bottom:28px}
+.rows{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid rgba(243,234,211,.35)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--cream);background:transparent;color:var(--cream);font-size:1.3rem;cursor:pointer}
+.qty button:disabled{opacity:.3;cursor:default}
+.qty output{min-width:1.5ch;text-align:center;font-weight:700}
+.status{margin:24px 0 16px;font-size:1.1rem}
+.send[aria-disabled="true"]{opacity:.4;pointer-events:none}
+@media(max-width:1000px){.recipes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.panel .wrap,.rows,.recipes{grid-template-columns:1fr}.panel .wrap{gap:30px}.panel:nth-of-type(even) .shot{order:0}.shot{max-width:260px}.panel{min-height:auto}header{position:static}}
+@media(max-width:1100px){nav{gap:6px 18px}.head{flex-direction:column;gap:4px}header{position:static}}
 </style>
 </head>
 <body class="locked">
@@ -200,7 +238,7 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
   <div class="head">
     <a href="#inicio" aria-label="Bodega Argentina, inicio"><img src="img/logo.png" alt="Bodega Argentina - Destilados y Bebidas" class="logo"></a>
     <nav aria-label="Principal">
-      <a href="#nosotros">Nosotros</a><a href="#gins">Nuestros gins</a><a href="#filosofia">Filosofía</a><a href="#formatos">Formatos</a><a href="#merch">Merch</a>
+      <a href="#nosotros">Nosotros</a><a href="#gins">Nuestros gins</a><a href="#tragos">Cómo servirlo</a><a href="#filosofia">Filosofía</a><a href="#caja">Armá tu caja</a><a href="#merch">Merch</a>
     </nav>
   </div>
 </header>
@@ -228,48 +266,48 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
   </div>
 </section>
 
-<main id="gins" class="studio">
+<main id="gins">
+<section class="panel g-dry" id="gin-dry">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Nuestros gins</h2>
-      <p>Cuatro expresiones, cada una con personalidad propia. Todas en botella de 500 ml.</p>
-    </div>
-    <div class="products">
-      <article class="card dry">
-        <div class="card-img"><img src="img/dry.jpg" alt="Botella Dry Gin Contemporáneo - Bodega Argentina" loading="lazy"></div>
-        <div class="card-body">
-          <h3>Dry Gin Contemporáneo</h3>
-          <p>Seco y equilibrado, con el enebro expresándose con claridad entre notas cítricas y especiadas. Una estructura firme, ideal para coctelería clásica y propuestas modernas.</p>
-          <div class="specs"><span class="dot" style="background:#2D6A8C"></span>500 ml · 45% ABV · La Plata</div>
-        </div>
-      </article>
-      <article class="card pink">
-        <div class="card-img"><img src="img/pink.jpg" alt="Botella Gin Pink - Bodega Argentina" loading="lazy"></div>
-        <div class="card-body">
-          <h3>Gin Pink</h3>
-          <p>Fresco y aromático. El hibiscus aporta su color natural y un delicado carácter floral, integrado con matices cítricos en un perfil ligero y refrescante.</p>
-          <div class="specs"><span class="dot" style="background:#6E9E8B"></span>500 ml · 45% ABV · La Plata</div>
-        </div>
-      </article>
-      <article class="card ginger">
-        <div class="card-img"><img src="img/ginger.jpg" alt="Botella Gin Ginger - Bodega Argentina" loading="lazy"></div>
-        <div class="card-body">
-          <h3>Gin Ginger</h3>
-          <p>Vibrante y expresivo. Cítricos y jengibre que aporta energía y un sutil picante, con una entrada fresca y un final suave, cálido y especiado.</p>
-          <div class="specs"><span class="dot" style="background:#D9A968"></span>500 ml · 45% ABV · La Plata</div>
-        </div>
-      </article>
-      <article class="card exp">
-        <div class="card-img"><span class="badge">Sin alcohol</span><img src="img/sinalcohol.jpg" alt="Botella Gin Experimental 0,0% - Bodega Argentina" loading="lazy"></div>
-        <div class="card-body">
-          <h3>Gin Experimental 0,0%</h3>
-          <p>La evolución sin alcohol de la casa. Notas frutales de boysenberry y moras sobre un fondo cítrico y herbal, para disfrutar el ritual del gin tonic en cualquier momento.</p>
-          <div class="specs"><span class="dot" style="background:#5B8FA8"></span>500 ml · 0,0% ABV · La Plata</div>
-        </div>
-      </article>
+    <div class="shot"><img src="img/dry.jpg" alt="Botella Dry Gin Contemporáneo - Bodega Argentina" loading="lazy"></div>
+    <div><h2>Dry Gin Contemporáneo</h2><p>Seco y equilibrado, con el enebro expresándose con claridad entre notas cítricas y especiadas. Una estructura firme, ideal para coctelería clásica y propuestas modernas.</p><div class="tags"><span>Enebro</span><span>Cítricos</span><span>Especias</span></div><div class="meta">500 ml · 45% ABV · La Plata</div>
+    <a class="btn btn-solid" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20pedir%20el%20Dry%20Gin%20Contempor%C3%A1neo" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></div>
+  </div>
+</section>
+<section class="panel g-pink" id="gin-pink">
+  <div class="wrap">
+    <div class="shot"><img src="img/pink.jpg" alt="Botella Gin Pink - Bodega Argentina" loading="lazy"></div>
+    <div><h2>Gin Pink</h2><p>Fresco y aromático. El hibiscus aporta su color natural y un delicado carácter floral, integrado con matices cítricos en un perfil ligero y refrescante.</p><div class="tags"><span>Hibiscus</span><span>Floral</span><span>Cítricos</span></div><div class="meta">500 ml · 45% ABV · La Plata</div>
+    <a class="btn btn-solid" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20pedir%20el%20Gin%20Pink" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></div>
+  </div>
+</section>
+<section class="panel g-ginger" id="gin-ginger">
+  <div class="wrap">
+    <div class="shot"><img src="img/ginger.jpg" alt="Botella Gin Ginger - Bodega Argentina" loading="lazy"></div>
+    <div><h2>Gin Ginger</h2><p>Vibrante y expresivo. Cítricos y jengibre que aporta energía y un sutil picante, con una entrada fresca y un final suave, cálido y especiado.</p><div class="tags"><span>Jengibre</span><span>Cítricos</span><span>Especiado</span></div><div class="meta">500 ml · 45% ABV · La Plata</div>
+    <a class="btn btn-solid" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20pedir%20el%20Gin%20Ginger" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></div>
+  </div>
+</section>
+<section class="panel g-exp" id="gin-exp">
+  <div class="wrap">
+    <div class="shot"><img src="img/sinalcohol.jpg" alt="Botella Gin Experimental 0,0% - Bodega Argentina" loading="lazy"></div>
+    <div><h2>Gin Experimental 0,0%</h2><p>La evolución sin alcohol de la casa. Notas frutales de moras sobre un fondo cítrico y herbal, para disfrutar el ritual del gin tonic en cualquier momento.</p><div class="tags"><span>Moras</span><span>Cítrico y herbal</span></div><div class="meta">500 ml · 0,0% ABV · La Plata</div>
+    <a class="btn btn-solid" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20pedir%20el%20Gin%20Experimental%200%2C0%25" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a></div>
+  </div>
+</section>
+</main>
+
+<section class="sec serve" id="tragos">
+  <div class="wrap">
+    <div class="sec-head"><h2>Cómo servirlo</h2><p>Un gin tonic para cada estilo, con mucho hielo y un tip para lucirte.</p></div>
+    <div class="recipes">
+      <div class="recipe" style="border-color:#2D6A8C"><h3>Dry</h3><p>Tónica y una rodaja de limón. Tip: apretá apenas la rodaja antes de sumarla para liberar su aroma.</p></div>
+      <div class="recipe" style="border-color:#6E9E8B"><h3>Pink</h3><p>Tónica, frutos rojos y moras. Tip: usá la fruta congelada, así enfría sin aguar el trago.</p></div>
+      <div class="recipe" style="border-color:#D9A968"><h3>Ginger</h3><p>Tónica, una lámina de jengibre y cáscara de naranja. Tip: retorcé la cáscara sobre la copa para perfumarlo.</p></div>
+      <div class="recipe" style="border-color:#5B5F95"><h3>Experimental 0,0%</h3><p>Tónica, moras, limón y menta. Tip: dale una palmada suave a la menta para despertar su aroma.</p></div>
     </div>
   </div>
-</main>
+</section>
 
 <section class="sec philo" id="filosofia">
   <div class="wrap">
@@ -283,15 +321,18 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
   </div>
 </section>
 
-<section class="sec" id="formatos">
+<section class="sec builder" id="caja">
   <div class="wrap">
-    <div class="sec-head"><h2>Formatos de presentación</h2><p>Para regalos, eventos y abastecimiento de bares. Cajas monoproducto o con variedad de estilos.</p></div>
-    <div class="boxes">
-      <div class="box"><b>4</b><h4>Caja de 4 botellas</h4><p>Regalo corporativo, degustación inicial y eventos pequeños.</p></div>
-      <div class="box"><b>6</b><h4>Caja de 6 botellas</h4><p>Home bar, reuniones familiares y stock para restaurantes.</p></div>
-      <div class="box"><b>8</b><h4>Caja de 8 botellas</h4><p>Regalos premium, eventos de alta gama y barras profesionales.</p></div>
+    <div class="sec-head"><h2>Armá tu caja</h2><p>Elegí el tamaño, combiná sabores y mandanos el pedido.</p></div>
+    <div class="opts sizes"><button class="opt" data-size="4" aria-pressed="true">4 botellas</button><button class="opt" data-size="6" aria-pressed="false">6 botellas</button><button class="opt" data-size="8" aria-pressed="false">8 botellas</button></div>
+    <div class="rows">
+<div class="row"><span>Dry Gin Contemporáneo</span><div class="qty" data-name="Dry Gin Contemporáneo"><button type="button" data-d="-1" aria-label="Quitar Dry Gin Contemporáneo">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar Dry Gin Contemporáneo">+</button></div></div>
+<div class="row"><span>Gin Pink</span><div class="qty" data-name="Gin Pink"><button type="button" data-d="-1" aria-label="Quitar Gin Pink">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar Gin Pink">+</button></div></div>
+<div class="row"><span>Gin Ginger</span><div class="qty" data-name="Gin Ginger"><button type="button" data-d="-1" aria-label="Quitar Gin Ginger">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar Gin Ginger">+</button></div></div>
+<div class="row"><span>Gin Experimental 0,0%</span><div class="qty" data-name="Gin Experimental 0,0%"><button type="button" data-d="-1" aria-label="Quitar Gin Experimental 0,0%">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar Gin Experimental 0,0%">+</button></div></div>
     </div>
-    <p class="formats-note">Consultá disponibilidad y armado a medida por WhatsApp.</p>
+    <p class="status" id="status" aria-live="polite"></p>
+    <a class="btn btn-solid send" id="send" target="_blank" rel="noopener noreferrer">Enviar pedido por WhatsApp</a>
   </div>
 </section>
 
@@ -357,7 +398,7 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
   </div>
 </section>
 
-<section class="banner"><h2>Un Gin Pink fresco, con pomelo, es toda una experiencia</h2></section>
+<section class="banner"><h2>Destilado con tiempo, para disfrutar en buena compañía</h2></section>
 
 <footer>
   <img src="img/logo.png" alt="Bodega Argentina - Destilados y Bebidas" class="foot-logo">
@@ -386,6 +427,26 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
     document.getElementById('age-question').style.display='none';
     document.getElementById('age-blocked').classList.add('show');
   });
+})();
+</script>
+<script>
+(function(){
+  var $=function(q){return document.querySelectorAll(q)};
+  function press(list,b){list.forEach(function(x){x.setAttribute('aria-pressed',x===b)})}
+  function wa(t){return 'https://wa.me/5491123272783?text='+encodeURIComponent(t)}
+  var size=4;
+  function update(){
+    var total=0,items=[];
+    $('.qty').forEach(function(q){var n=+q.querySelector('output').value;total+=n;if(n)items.push(n+' x '+q.dataset.name)});
+    $('.qty').forEach(function(q){var b=q.querySelectorAll('button');b[0].disabled=+q.querySelector('output').value===0;b[1].disabled=total>=size});
+    var left=size-total, send=document.getElementById('send');
+    document.getElementById('status').textContent=left>0?'Te faltan '+left+(left===1?' botella':' botellas'):left<0?'Sacá '+(-left)+(left===-1?' botella':' botellas'):'¡Caja completa!';
+    send.setAttribute('aria-disabled',left!==0);
+    if(left===0)send.href=wa('Hola, quiero una caja de '+size+' botellas: '+items.join(', '));else send.removeAttribute('href');
+  }
+  $('.qty button').forEach(function(b){b.onclick=function(){var o=b.parentNode.querySelector('output');o.value=Math.max(0,+o.value+ +b.dataset.d);update()}});
+  $('[data-size]').forEach(function(b){b.onclick=function(){press($('[data-size]'),b);size=+b.dataset.size;update()}});
+  update();
 })();
 </script>
 </body>
