@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KRK4S85B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bodega Argentina | Destilados y Bebidas</title>
@@ -447,6 +455,51 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
   $('.qty button').forEach(function(b){b.onclick=function(){var o=b.parentNode.querySelector('output');o.value=Math.max(0,+o.value+ +b.dataset.d);update()}});
   $('[data-size]').forEach(function(b){b.onclick=function(){press($('[data-size]'),b);size=+b.dataset.size;update()}});
   update();
+})();
+</script>
+<script>
+/* Eventos de medición (Google Analytics) */
+(function(){
+  function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  var yes=document.getElementById('age-yes');
+  if(yes)yes.addEventListener('click',function(){ev('age_verified')});
+  try{if(localStorage.getItem('bodega_age_verified')==='yes')ev('age_verified',{returning:true})}catch(e){}
+
+  /* Gin que llegó a verse (una vez por gin) y secciones vistas */
+  if('IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var id=e.target.id;if(seen[id])return;seen[id]=1;
+      if(e.target.classList.contains('panel'))ev('view_item',{item_name:txt(e.target.querySelector('h2')),item_category:'gin'});
+      else ev('view_section',{section:id});
+    })},{threshold:.5});
+    document.querySelectorAll('.panel,#nosotros,#tragos,#filosofia,#caja,#merch').forEach(function(x){io.observe(x)});
+  }
+
+  /* Clics en WhatsApp, tienda e Instagram */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
+    if(h.indexOf('wa.me')>-1){
+      var where='otro',prod='';
+      if(a.id==='send'){return}
+      if(a.classList.contains('wa'))where='boton_flotante';
+      else if(a.closest('.panel')){where='gin';prod=txt(a.closest('.panel').querySelector('h2'))}
+      else if(a.closest('.merch')){where='merch';prod=txt(a.closest('.card').querySelector('h3'))}
+      else if(a.closest('.hero'))where='portada';
+      ev('click_whatsapp',{ubicacion:where,producto:prod});
+    }else if(h.indexOf('tiendaar.shop')>-1)ev('click_tienda_online',{ubicacion:a.closest('footer')?'footer':'otro'});
+    else if(h.indexOf('instagram.com')>-1)ev('click_instagram');
+  });
+
+  /* Armá tu caja */
+  document.querySelectorAll('[data-size]').forEach(function(b){b.addEventListener('click',function(){ev('caja_tamano',{botellas:+b.dataset.size})})});
+  var send=document.getElementById('send');
+  if(send)send.addEventListener('click',function(){
+    if(send.getAttribute('aria-disabled')==='true')return;
+    var items=[],n=0;document.querySelectorAll('.qty').forEach(function(q){var c=+q.querySelector('output').value;if(c){n+=c;items.push(c+' x '+q.dataset.name)}});
+    ev('generate_lead',{ubicacion:'arma_tu_caja',botellas:n,detalle:items.join(', ')});
+  });
 })();
 </script>
 </body>
