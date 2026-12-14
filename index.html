@@ -54,7 +54,7 @@ body.locked>header,body.locked>section,body.locked>main,body.locked>footer,body.
 /* Cabecera: el logo sin fondo toma el color crema de la página y se achica al scrollear */
 header{position:sticky;top:0;z-index:100;background:rgba(243,234,211,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(45,106,140,.25);transition:box-shadow .3s}
 header.small{box-shadow:0 8px 24px rgba(20,69,95,.14)}
-.head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 24px 10px;max-width:1180px;margin:0 auto;text-align:center}
+.head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:8px 24px 14px;max-width:1180px;margin:0 auto;text-align:center}
 .logo{display:block;margin:0 auto;height:100px;width:auto;transition:height .3s}
 header.small .logo{height:52px}
 nav{display:flex;gap:30px}
@@ -209,7 +209,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 @media(max-width:1100px){
   .products,.merch .products{grid-template-columns:repeat(2,1fr)}
   .pillars{grid-template-columns:repeat(2,1fr);row-gap:34px}
-  nav{gap:6px 18px}.head{flex-direction:column;gap:4px}header{position:static}
+  nav{gap:6px 18px}.head{gap:14px}header{position:static}
 }
 @media(max-width:1000px){.recipes{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){
@@ -222,7 +222,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 }
 @media(max-width:700px){.panel .wrap,.rows,.recipes{grid-template-columns:1fr}.panel .wrap{gap:30px}.panel:nth-of-type(even) .shot{order:0}.shot{max-width:260px}.panel{min-height:auto}}
 @media(max-width:600px){
-  .head{gap:6px;padding:10px 16px}
+  .head{gap:12px;padding:10px 16px}
   .products,.merch .products{grid-template-columns:1fr;justify-items:center}
   .card{width:100%;max-width:380px}
   .pillars{grid-template-columns:1fr}
@@ -254,7 +254,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 
 <header id="top">
   <div class="head">
-    <a href="#inicio" aria-label="Bodega Argentina, inicio"><img src="img/logosinfondo.png" alt="Bodega Argentina - Destilados y Bebidas" class="logo"></a>
+    <a href="#inicio" aria-label="Bodega Argentina, inicio"><img src="img/bodegadinfondonegro3.png" alt="Bodega Argentina - Destilados y Bebidas" class="logo"></a>
     <nav aria-label="Principal">
       <a href="#nosotros">Nosotros</a><a href="#gins">Nuestros gins</a><a href="#tragos">Cómo servirlo</a><a href="#filosofia">Filosofía</a><a href="#merch">Merch</a><a href="#caja">Armá tu pedido</a>
     </nav>
