@@ -199,7 +199,24 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 .qty output{min-width:1.5ch;text-align:center;font-weight:700}
 .status{margin:24px 0 16px;font-size:1.2rem}
 .status b{font-family:var(--display);font-size:1.7rem;color:var(--kraft)}
-.send[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.send[aria-disabled="true"]{opacity:.55}
+
+/* Datos del cliente (discreto: aparece al sumar productos) */
+.checkout{display:none;margin-top:30px;max-width:760px}
+.checkout.open{display:block;animation:fadeIn .6s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}}
+.checkout h3{color:var(--sky);font-size:.85rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px;opacity:.85}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px;margin-bottom:8px}
+.fields label{display:flex;flex-direction:column;gap:2px;font-size:.78rem;font-weight:400;letter-spacing:.03em;opacity:.85}
+.fields .full{grid-column:1/-1}
+.fields input,.fields select,.fields textarea{font:400 1rem var(--text);padding:8px 2px;border:0;border-bottom:1px solid rgba(243,234,211,.4);border-radius:0;background:transparent;color:var(--cream);width:100%;transition:border-color .2s}
+.fields select option{color:var(--brand-dk)}
+.fields input:focus,.fields select:focus,.fields textarea:focus{outline:none;border-bottom-color:var(--kraft)}
+.fields input:-webkit-autofill{-webkit-text-fill-color:var(--cream);box-shadow:0 0 0 40px var(--brand-dk) inset}
+.fields textarea{min-height:56px;resize:vertical}
+.err{color:#F2B8A8;font-size:.9rem;min-height:1.4em;margin:8px 0}
+.checkout .send{font-family:var(--text);background:transparent;color:var(--cream);margin-top:6px}
+.checkout .send:hover{background:rgba(243,234,211,.14)}
 
 /* Mini carrito flotante */
 .cartbar{position:fixed;left:24px;bottom:24px;z-index:500;display:none;background:var(--kraft);color:var(--brand-dk);padding:14px 24px;border-radius:40px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3)}
@@ -221,7 +238,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
   .hero .wrap{padding-top:70px;padding-bottom:70px}
   .philo,.banner{background-attachment:scroll}
 }
-@media(max-width:700px){.panel .wrap,.rows,.recipes{grid-template-columns:1fr}.panel .wrap{gap:30px}.panel:nth-of-type(even) .shot{order:0}.shot{max-width:260px}.panel{min-height:auto}}
+@media(max-width:700px){.panel .wrap,.rows,.recipes,.fields{grid-template-columns:1fr}.panel .wrap{gap:30px}.panel:nth-of-type(even) .shot{order:0}.shot{max-width:260px}.panel{min-height:auto}}
 @media(max-width:600px){
   .head{gap:12px;padding:10px 16px}
   .products,.merch .products{grid-template-columns:1fr;justify-items:center}
@@ -389,10 +406,36 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 
 <section class="sec builder" id="caja">
   <div class="wrap">
-    <div class="sec-head"><h2>Armá tu pedido</h2><p>Sumá las botellas y el merch que quieras, en la cantidad que quieras. Mandanos el pedido por WhatsApp y lo coordinamos.</p></div>
+    <div class="sec-head"><h2>Armá tu pedido</h2><p>Sumá las botellas y el merch que quieras, en la cantidad que quieras. Completá tus datos y mandanos el pedido por WhatsApp para coordinarlo.</p></div>
     <div class="rows" id="rows"></div>
     <p class="status" id="status" aria-live="polite"></p>
-    <a class="btn btn-solid send" id="send" target="_blank" rel="noopener noreferrer">Enviar pedido por WhatsApp</a>
+
+    <form class="checkout" id="checkout" novalidate>
+      <h3>Tus datos</h3>
+      <div class="fields">
+        <label>Nombre<input name="nombre" required autocomplete="given-name"></label>
+        <label>Apellido<input name="apellido" required autocomplete="family-name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Teléfono / WhatsApp<input name="telefono" type="tel" required autocomplete="tel"></label>
+        <label>DNI<input name="dni" inputmode="numeric" autocomplete="off"></label>
+        <label>Forma de entrega
+          <select name="entrega" id="entrega">
+            <option>Envío a domicilio</option>
+            <option>Retiro en La Plata</option>
+          </select>
+        </label>
+        <div class="full fields" id="envio" style="padding:0;margin:0">
+          <label class="full">Dirección (calle y número)<input name="direccion" required autocomplete="street-address"></label>
+          <label>Piso / Depto<input name="piso"></label>
+          <label>Código postal<input name="cp" required inputmode="numeric" autocomplete="postal-code"></label>
+          <label>Localidad<input name="localidad" required autocomplete="address-level2"></label>
+          <label>Provincia<input name="provincia" required autocomplete="address-level1"></label>
+        </div>
+        <label class="full">Comentarios (opcional)<textarea name="notas"></textarea></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="btn btn-solid send" id="send">Enviar pedido por WhatsApp</button>
+    </form>
   </div>
 </section>
 
@@ -430,8 +473,9 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 })();
 </script>
 <script>
-/* Pedido libre: gins + merch */
+/* Pedido libre: gins + merch + datos del cliente */
 (function(){
+  var WA='5491123272783';
   var P=[
     {id:'dry',n:'Dry Gin Contemporáneo',p:15000,g:'Gins'},
     {id:'pink',n:'Gin Pink',p:15000,g:'Gins'},
@@ -445,6 +489,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
     {id:'gm',n:'Gorra marrón',p:10000,g:'Merch'}
   ];
   var q={},t={},by={},rowsEl=document.getElementById('rows'),bar=document.getElementById('cartbar'),send=document.getElementById('send');
+  var order={lines:[],total:0,count:0};
   function fmt(n){return '$'+n.toLocaleString('es-AR')}
   var h='',last='';
   P.forEach(function(x){
@@ -468,7 +513,8 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
     var st=document.getElementById('status');
     st.innerHTML=count?count+(count===1?' producto':' productos')+' · Total <b>'+fmt(total)+'</b>':'Todavía no cargaste nada. Sumá productos con el botón +.';
     send.setAttribute('aria-disabled',count===0);
-    if(count)send.href='https://wa.me/5491123272783?text='+encodeURIComponent('Hola, quiero hacer este pedido:\n'+lines.join('\n')+'\nTotal: '+fmt(total));else send.removeAttribute('href');
+    order={lines:lines,total:total,count:count};
+    if(typeof form!=='undefined'&&form)form.classList.toggle('open',count>0);
     bar.classList.toggle('show',count>0);
     bar.textContent='Mi pedido · '+count+(count===1?' producto':' productos')+' · '+fmt(total);
   }
@@ -483,6 +529,46 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
     try{gtag('event','add_to_cart',{item_name:by[b.dataset.add].n,value:by[b.dataset.add].p,currency:'ARS'})}catch(e){}
     var o=b.textContent;b.textContent='¡Agregado!';setTimeout(function(){b.textContent=o},1100);
   })});
+
+  /* Formulario de datos del cliente */
+  var form=document.getElementById('checkout'),err=document.getElementById('err'),
+      envio=document.getElementById('envio'),entrega=document.getElementById('entrega');
+
+  function toggleEnvio(){
+    var dom=entrega.value==='Envío a domicilio';
+    envio.style.display=dom?'':'none';
+    envio.querySelectorAll('input').forEach(function(i){
+      if(i.name!=='piso')i.required=dom;
+    });
+  }
+  entrega.addEventListener('change',toggleEnvio);toggleEnvio();
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!order.count){err.textContent='Sumá al menos un producto a tu pedido.';return}
+    if(!form.checkValidity()){err.textContent='Revisá los campos marcados.';form.reportValidity();return}
+    err.textContent='';
+    var f=new FormData(form),g=function(k){return (f.get(k)||'').toString().trim()};
+    var msg='Hola, quiero hacer este pedido:\n'+order.lines.join('\n')+
+      '\nTotal productos: '+fmt(order.total)+
+      '\n\nDATOS DEL CLIENTE'+
+      '\nNombre: '+g('nombre')+' '+g('apellido')+
+      '\nDNI: '+(g('dni')||'-')+
+      '\nEmail: '+g('email')+
+      '\nTeléfono: '+g('telefono')+
+      '\nEntrega: '+g('entrega');
+    if(g('entrega')==='Envío a domicilio'){
+      msg+='\nDirección: '+g('direccion')+(g('piso')?' ('+g('piso')+')':'')+
+           '\nLocalidad: '+g('localidad')+', '+g('provincia')+
+           '\nCódigo postal: '+g('cp');
+    }
+    if(g('notas'))msg+='\nComentarios: '+g('notas');
+    try{gtag('event','generate_lead',{ubicacion:'arma_tu_pedido',botellas_y_merch:order.count,value:order.total,currency:'ARS',entrega:g('entrega')})}catch(x){}
+    var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    var w=window.open(url,'_blank');
+    if(!w)window.location.href=url;
+  });
+
   update();
   window.__cartItems=function(){var n=0,l=[];P.forEach(function(x){if(q[x.id]){n+=q[x.id];l.push(q[x.id]+' x '+x.n)}});return {n:n,d:l.join(', ')}};
 })();
@@ -534,20 +620,13 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
     var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
     if(h.indexOf('wa.me')>-1){
       var where='otro';
-      if(a.id==='send')return;
       if(a.classList.contains('wa'))where='boton_flotante';
       else if(a.closest('.hero'))where='portada';
       ev('click_whatsapp',{ubicacion:where});
     }else if(h.indexOf('tiendaar.shop')>-1)ev('click_tienda_online',{ubicacion:a.closest('footer')?'footer':'otro'});
     else if(h.indexOf('instagram.com')>-1)ev('click_instagram');
   });
-
-  var send=document.getElementById('send');
-  if(send)send.addEventListener('click',function(){
-    if(send.getAttribute('aria-disabled')==='true')return;
-    var c=window.__cartItems?window.__cartItems():{n:0,d:''};
-    ev('generate_lead',{ubicacion:'arma_tu_pedido',botellas_y_merch:c.n,detalle:c.d});
-  });
+  /* El evento generate_lead ahora se dispara al enviar el formulario (ver script del pedido) */
 })();
 </script>
 </body>
