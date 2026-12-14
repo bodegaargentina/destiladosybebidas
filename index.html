@@ -83,7 +83,7 @@ nav a:hover{border-color:var(--brand)}
 
 /* Cinta de botánicos */
 .strip{background:var(--kraft);color:var(--brand-dk);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-weight:600;font-size:1.05rem}
-.strip div{display:inline-flex;animation:slide 32s linear infinite}
+.strip div{display:inline-flex;animation:slide 60s linear infinite}
 .strip span{padding:0 22px;display:inline-flex;align-items:center;gap:44px}
 .strip span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand-dk)}
 .strip:hover div{animation-play-state:paused}
@@ -133,9 +133,10 @@ section{position:relative}
 .pillar h4{color:var(--sky);font-size:1.15rem;margin-bottom:10px}
 .pillar p{font-size:.95rem;font-weight:300;opacity:.92}
 
-/* Banner */
-.banner{min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 24px;background-image:linear-gradient(rgba(20,69,95,.45),rgba(20,69,95,.6)),url('img/nombrerelleno.jpg');background-size:cover;background-position:center;background-attachment:fixed}
-.banner h2{color:var(--cream);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.5rem);max-width:20ch}
+/* Banner (alto reducido: antes min-height 440px / padding 50px) */
+.banner{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px;background-image:linear-gradient(rgba(20,69,95,.45),rgba(20,69,95,.6)),url('img/nombrerelleno.jpg');background-size:cover;background-position:center;background-attachment:fixed}
+.banner h2{color:var(--cream);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.5rem);max-width:none;line-height:1.25}
+.banner h2 span{display:block}
 
 /* Footer */
 footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px 24px 34px}
@@ -228,6 +229,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
   .pillars{grid-template-columns:1fr}
   .wa{bottom:18px;right:18px;width:54px;height:54px}
   .cartbar{left:14px;bottom:18px;padding:12px 18px}
+  .banner{min-height:160px;padding:24px 20px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -264,7 +266,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 <section class="hero" id="inicio">
   <div class="wrap">
     <h1>Tradición argentina, <em>destilados con alma</em></h1>
-    <p>Gins de autor destilados en alambique de cobre en La Plata, con botánicos elegidos a mano y sin aditivos artificiales.</p>
+    <p>Gins de autor destilados en alambique de cobre en La Plata, con botánicos seleccionados a mano y sin aditivos artificiales.</p>
     <div class="btns">
       <a class="btn btn-solid" href="#gins">Conocer los gins</a>
       <a class="btn btn-line" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20consultar%20sobre%20los%20gins%20de%20Bodega%20Argentina" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
@@ -280,7 +282,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
     <div>
       <p>Bodega Argentina nace en 2025 en La Plata, Buenos Aires, con una premisa clara: un producto de calidad superior y una innovación sin igual en el mundo de los destilados.</p>
       <p>No seguimos recetas preexistentes. Cada línea es el resultado de una exploración constante de botánicos, perfiles sensoriales y técnicas de destilación lenta.</p>
-      <p>Hoy destilamos nuestros propios gins y trabajamos para sumar vodka, brandy y bebidas de otros productores que compartan nuestros estándares.</p>
+      <p>Hoy destilamos nuestros propios gins y trabajamos para sumar vodka, whisky y bebidas de otros productores que compartan nuestros estándares.</p>
       <span class="sign">Del suelo argentino a tu copa</span>
     </div>
   </div>
@@ -304,7 +306,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 <section class="panel g-ginger" id="gin-ginger">
   <div class="wrap">
     <div class="shot"><img src="img/ginger.jpg" alt="Botella Gin Ginger - Bodega Argentina" loading="lazy"></div>
-    <div class="txt"><h2>Gin Ginger</h2><p>Vibrante y expresivo. Cítricos y jengibre que aporta energía y un sutil picante, con una entrada fresca y un final suave, cálido y especiado.</p><div class="tags"><span>Jengibre</span><span>Cítricos</span><span>Especiado</span></div><div class="meta">500 ml · 45% ABV · La Plata</div><div class="price">$15.000</div>
+    <div class="txt"><h2>Gin Ginger</h2><p>Vibrante y expresivo. Jengibre y cúrcuma aportan energía, un sutil picante y un toque terroso, sobre una base cítrica. Entrada fresca y final suave, cálido y especiado.</p><div class="tags"><span>Jengibre</span><span>Cúrcuma</span><span>Cítricos</span><span>Especiado</span></div><div class="meta">500 ml · 45% ABV · La Plata</div><div class="price">$15.000</div>
     <button class="btn btn-solid" data-add="ginger">Agregar al pedido</button></div>
   </div>
 </section>
@@ -394,7 +396,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
   </div>
 </section>
 
-<section class="banner"><h2>Destilado con tiempo, para disfrutar en buena compañía</h2></section>
+<section class="banner"><h2><span>Destilado con tiempo,</span> <span>para disfrutar en buena compañía</span></h2></section>
 
 <footer>
   <img src="img/sinfondonegro.png" alt="Bodega Argentina - Destilados y Bebidas" class="foot-logo">
@@ -489,7 +491,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 /* Movimiento: cinta, entrada de gins, parallax suave y cabecera */
 (function(){
   var d=document.documentElement;d.classList.add('js');
-  var words=['Enebro','Hibiscus','Jengibre','Cítricos','Moras','Especias','Cobre','La Plata'],s='';
+  var words=['Enebro','Hibiscus','Jengibre','Cúrcuma','Cítricos','Moras','Especias','Botánicos','Alambique de cobre','Destilación lenta','Hecho a mano','Gin tonic','Coctelería','Aromas naturales','La Plata'],s='';
   for(var i=0;i<2;i++)words.forEach(function(w){s+='<span>'+w+'</span>'});
   document.getElementById('strip').innerHTML=s+s;
   var panels=document.querySelectorAll('.panel');
