@@ -24,7 +24,7 @@
   --img-ratio:2/3; --display:'Archivo',sans-serif; --text:'Figtree',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
 body{background:var(--cream);color:var(--ink);font-family:var(--text);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:var(--display);color:var(--brand);font-weight:600;line-height:1.15;letter-spacing:-.01em}
 a{color:inherit}
@@ -54,9 +54,9 @@ body.locked>header,body.locked>section,body.locked>main,body.locked>footer,body.
 /* Cabecera: el logo sin fondo toma el color crema de la página y se achica al scrollear */
 header{position:sticky;top:0;z-index:100;background:rgba(243,234,211,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(45,106,140,.25);transition:box-shadow .3s}
 header.small{box-shadow:0 8px 24px rgba(20,69,95,.14)}
-.head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 24px;max-width:1180px;margin:0 auto}
-.logo{display:block;height:90px;width:auto;transition:height .3s}
-header.small .logo{height:60px}
+.head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 24px 10px;max-width:1180px;margin:0 auto;text-align:center}
+.logo{display:block;margin:0 auto;height:100px;width:auto;transition:height .3s}
+header.small .logo{height:52px}
 nav{display:flex;gap:30px}
 nav a{text-decoration:none;color:var(--brand);font-weight:500;font-size:.95rem;letter-spacing:.04em;padding:4px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
 nav a:hover{border-color:var(--brand)}
@@ -397,7 +397,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 <section class="banner"><h2>Destilado con tiempo, para disfrutar en buena compañía</h2></section>
 
 <footer>
-  <img src="img/logobodegasinfonfondo2.png" alt="Bodega Argentina - Destilados y Bebidas" class="foot-logo">
+  <img src="img/sinfondonegro.png" alt="Bodega Argentina - Destilados y Bebidas" class="foot-logo">
   <p class="foot-tag">Del suelo argentino a tu copa</p>
   <p class="foot-loc">La Plata, Buenos Aires, Argentina</p>
   <div class="foot-links">
