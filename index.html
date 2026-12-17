@@ -441,12 +441,13 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 
 <section class="banner"><h2><span>Destilado con tiempo,</span> <span>para disfrutar en buena compañía</span></h2></section>
 <style>
-.spotify{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:40px 24px;background:var(--brand-dk);text-align:center}
+.spotify{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:40px 24px;background:var(--brand-dk);color:var(--cream);text-align:center}
 .spotify h2{color:var(--cream);font-size:clamp(1.4rem,2.8vw,2rem);max-width:20ch;margin:0 auto 20px}
 .spotify a{display:inline-block;transition:transform .2s}
 .spotify a:hover{transform:scale(1.1)}
 .spotify a img{display:block;width:56px;height:56px}
-.spotify .qr{width:170px;max-width:100%;background:#fff;padding:8px;border-radius:4px}
+.spotify p{font-weight:600;margin-bottom:10px}
+.spotify .qr{display:block;width:170px;max-width:100%;margin:0 auto;background:#fff;padding:8px;border-radius:4px}
 </style>
 
 <section class="spotify" aria-label="Lista de Spotify">
@@ -456,7 +457,10 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
       <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify">
     </a>
   </div>
-  <img class="qr" src="img/codigospotify1.png" alt="Código QR para escuchar la lista en Spotify" loading="lazy">
+  <div>
+    <p>Escaneá acá 👇</p>
+    <img class="qr" src="img/codigospotify1.png" alt="Código QR para escuchar la lista en Spotify" loading="lazy">
+  </div>
 </section>
   
 <footer>
