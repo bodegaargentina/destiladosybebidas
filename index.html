@@ -441,26 +441,22 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 
 <section class="banner"><h2><span>Destilado con tiempo,</span> <span>para disfrutar en buena compañía</span></h2></section>
 <style>
-.spotify{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:40px 24px;background:var(--brand-dk);color:var(--cream);text-align:center}
-.spotify h2{color:var(--cream);font-size:clamp(1.4rem,2.8vw,2rem);max-width:20ch;margin:0 auto 20px}
+.spotify{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,300px);justify-content:center;align-items:center;justify-items:center;gap:20px 60px;padding:40px 24px;background:var(--brand-dk);text-align:center}
+.spotify h2{color:var(--cream);font-size:clamp(1.4rem,2.8vw,2rem);max-width:20ch}
 .spotify a{display:inline-block;transition:transform .2s}
 .spotify a:hover{transform:scale(1.1)}
-.spotify a img{display:block;width:56px;height:56px}
-.spotify p{font-weight:600;margin-bottom:10px}
-.spotify .qr{display:block;width:170px;max-width:100%;margin:0 auto;background:#fff;padding:8px;border-radius:4px}
+.spotify a img{display:block;width:80px;height:80px}
+.spotify .qr{display:block;width:170px;max-width:100%;background:#fff;padding:8px;border-radius:4px}
+@media(max-width:700px){.spotify{grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:auto}}
 </style>
 
 <section class="spotify" aria-label="Lista de Spotify">
-  <div>
-    <h2>Poné play mientras disfrutás tu gin</h2>
-    <a href="https://open.spotify.com/playlist/5DwW8l1DATKj7iaLC7ueJc?si=610f6adf45664578" target="_blank" rel="noopener noreferrer" aria-label="Abrir la lista en Spotify">
-      <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify">
-    </a>
-  </div>
-  <div>
-    <p>Escaneá acá 👇</p>
-    <img class="qr" src="img/codigospotify1.png" alt="Código QR para escuchar la lista en Spotify" loading="lazy">
-  </div>
+  <h2>Poné play mientras disfrutás tu gin</h2>
+  <a href="https://open.spotify.com/playlist/5DwW8l1DATKj7iaLC7ueJc?si=610f6adf45664578" target="_blank" rel="noopener noreferrer" aria-label="Abrir la lista en Spotify">
+    <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify">
+  </a>
+  <h2>Escaneá acá</h2>
+  <img class="qr" src="img/codigospotify1.png" alt="Código QR para escuchar la lista en Spotify" loading="lazy">
 </section>
   
 <footer>
