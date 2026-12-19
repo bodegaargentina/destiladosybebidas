@@ -10,6 +10,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-P52N857P');
 </script>
 <!-- End Google Tag Manager -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bodega Argentina | Destilados y Bebidas</title>
@@ -543,14 +547,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     bar.textContent='Mi pedido · '+count+(count===1?' producto':' productos')+' · '+fmt(total);
   }
   function add(id,d){
+    var product=by[id];
     q[id]=Math.max(0,q[id]+d);update();
-    if(d>0){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')}
+    if(d>0){
+      try{
+        gtag('event','add_to_cart',{
+          currency:'ARS',
+          value:product.p,
+          items:[{
+            item_id:product.id,
+            item_name:product.n,
+            item_category:product.g,
+            price:product.p,
+            quantity:1
+          }]
+        });
+      }catch(e){}
+      bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');
+    }
   }
   rowsEl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)add(b.closest('.row').dataset.id,+b.dataset.d)});
   rowsEl.addEventListener('change',function(e){if(e.target.tagName==='SELECT'){t[e.target.closest('.row').dataset.id]=e.target.value;update()}});
   document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
     add(b.dataset.add,1);
-    try{gtag('event','add_to_cart',{item_name:by[b.dataset.add].n,value:by[b.dataset.add].p,currency:'ARS'})}catch(e){}
     var o=b.textContent;b.textContent='¡Agregado!';setTimeout(function(){b.textContent=o},1100);
   })});
 
@@ -587,7 +606,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            '\nCódigo postal: '+g('cp');
     }
     if(g('notas'))msg+='\nComentarios: '+g('notas');
-    try{gtag('event','generate_lead',{ubicacion:'arma_tu_pedido',botellas_y_merch:order.count,value:order.total,currency:'ARS',entrega:g('entrega')})}catch(x){}
+    /* No enviar a Analytics nombre, DNI, email, teléfono, dirección ni comentarios. */
+     try{
+       gtag('event','generate_lead',{
+         currency:'ARS',
+         value:order.total,
+         item_count:order.count,
+         lead_source:'arma_tu_pedido',
+         delivery_method:g('entrega')
+       });
+     }catch(x){}
     var url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     var w=window.open(url,'_blank');
     if(!w)window.location.href=url;
@@ -634,8 +662,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var seen={};
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;var id=e.target.id;if(seen[id])return;seen[id]=1;
-      if(e.target.classList.contains('panel'))ev('view_item',{item_name:txt(e.target.querySelector('h2')),item_category:'gin'});
-      else ev('view_section',{section:id});
+      if(e.target.classList.contains('panel')){
+         var catalog={
+           'gin-dry':{id:'dry',name:'Dry Gin Contemporáneo',price:12000},
+           'gin-pink':{id:'pink',name:'Gin Pink',price:12000},
+           'gin-ginger':{id:'ginger',name:'Gin Ginger',price:12000},
+           'gin-exp':{id:'exp',name:'Gin Experimental 0,0%',price:15000}
+         };
+         var product=catalog[id];
+         if(product){
+           ev('view_item',{
+             currency:'ARS',
+             value:product.price,
+             items:[{
+               item_id:product.id,
+               item_name:product.name,
+               item_category:'Gins',
+               price:product.price,
+               quantity:1
+             }]
+           });
+         }
+       }else ev('view_section',{section:id});
     })},{threshold:.5});
     document.querySelectorAll('.panel,#nosotros,#tragos,#filosofia,#caja,#merch').forEach(function(x){io.observe(x)});
   }
