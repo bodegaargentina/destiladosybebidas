@@ -39,19 +39,19 @@ document.documentElement.classList.add('js',ok?'age-ok':'age-pending')})();
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314455F'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-weight='700' font-size='40' text-anchor='middle' fill='%23F3EAD3'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Archivo:wght@500;600;700&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#F3EAD3; --cream-2:#EADFC0; --paper:#FBF7EA;
   --brand:#2D6A8C; --brand-dk:#14455F; --ink:#12384F;
   --sky:#A8D0D8; --sage:#6E9E8B; --kraft:#D9A968;
   --dry-bg:#CFE3E8; --sage-bg:#CFE2D6; --kraft-bg:#EBD6B2; --blue-bg:#BCD5E3;
-  --img-ratio:1/1; --display:'Archivo',sans-serif; --text:'Figtree',sans-serif;
+  --img-ratio:1/1; --display:'Cormorant Garamond',Georgia,serif; --text:'Jost','Helvetica Neue',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:111px}
-body{background:var(--cream);color:var(--ink);font-family:var(--text);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--display);color:var(--brand);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+body{background:var(--cream);color:var(--ink);font-family:var(--text);font-weight:400;font-size:1.04rem;line-height:1.65;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);color:var(--brand);font-weight:500;line-height:1.1;letter-spacing:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -63,7 +63,7 @@ a{color:inherit}
 .age-pending .wa,.age-pending .cartbar{visibility:hidden}
 .gate-box{background:var(--cream);border-radius:4px;max-width:460px;width:100%;padding:44px 34px 34px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35);margin:auto;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .gate-box img{height:84px;width:auto;margin:0 auto 22px;display:block}
-.gate-q{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2.1rem;line-height:1.1;color:var(--ink);margin-bottom:12px}
+.gate-q{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1.1;color:var(--ink);margin-bottom:12px}
 .gate-legal{font-size:.92rem;margin-bottom:26px}
 .gate-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .gate-btns button{font:500 .95rem var(--text);padding:14px 26px;border:1.5px solid var(--brand);border-radius:2px;cursor:pointer;transition:background .2s,color .2s}
@@ -88,13 +88,15 @@ nav a:hover{border-color:var(--brand)}
 /* Portada con video */
 .hero{background:linear-gradient(160deg,#2D6A8C 0%,#14455F 100%);color:var(--cream);position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;min-height:min(820px,calc(100vh - 160px))}
 .hero-txt{align-self:center;padding:80px 60px 80px max(24px,calc((100vw - 1180px)/2 + 24px));position:relative;z-index:1}
-.hero h1{font-family:'Cormorant Garamond',serif;letter-spacing:0;color:var(--cream);font-size:clamp(2.7rem,5.6vw,5.2rem);font-weight:500;max-width:12ch;line-height:1.02}
+.hero h1{font-family:var(--display);letter-spacing:0;color:var(--cream);font-size:clamp(2.7rem,5.6vw,5.2rem);font-weight:500;max-width:12ch;line-height:1.02}
 .hero h1 em{font-style:italic}
 .hero p{max-width:46ch;margin:28px 0 38px;font-size:1.12rem;font-weight:300}
 .hero-media{position:relative;overflow:hidden}
 .hero-media video{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
 .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid-btn{position:absolute;right:18px;top:18px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(18,56,79,.45);color:#fff;font-size:.85rem;line-height:1;cursor:pointer}
+.vid-btn{position:absolute;right:14px;top:14px;z-index:2;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(18,56,79,.35);color:#fff;font-size:.48rem;line-height:1;cursor:pointer;opacity:.75;transition:opacity .2s}
+.vid-btn::after{content:"";position:absolute;inset:-10px}
+.vid-btn:hover{opacity:1}
 .age-ok .hero h1,.age-ok .hero p,.age-ok .hero .btns{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .age-ok .hero p{animation-delay:.25s}.age-ok .hero .btns{animation-delay:.45s}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
@@ -107,7 +109,7 @@ nav a:hover{border-color:var(--brand)}
 .btn-line:hover{background:rgba(243,234,211,.12)}
 
 /* Cinta de botánicos */
-.strip{background:var(--kraft);color:var(--brand-dk);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.strip{background:var(--kraft);color:var(--brand-dk);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.4rem;line-height:1.2}
 .strip div{display:inline-flex;animation:slide 60s linear infinite}
 .strip span{padding:0 22px;display:inline-flex;align-items:center;gap:44px}
 .strip span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand-dk)}
@@ -118,12 +120,12 @@ nav a:hover{border-color:var(--brand)}
 section{position:relative}
 .sec{padding:100px 0}
 .sec-head{max-width:640px;margin-bottom:54px}
-.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.sec-head h2{font-size:clamp(2.4rem,4.6vw,3.6rem)}
 .sec-head p{margin-top:14px;font-size:1.05rem}
 .about{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
-.about h2{font-size:clamp(1.7rem,3.2vw,2.35rem)}
+.about h2{font-size:clamp(2.3rem,4.2vw,3.3rem)}
 .about p{font-size:1.08rem;margin-bottom:18px;max-width:62ch}
-.about .sign{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--brand);border-top:1px solid var(--brand);padding-top:16px;margin-top:28px;display:inline-block}
+.about .sign{font-family:var(--display);font-size:1.6rem;font-style:italic;font-weight:500;color:var(--brand);border-top:1px solid var(--brand);padding-top:16px;margin-top:28px;display:inline-block}
 
 /* Tarjetas (merch) */
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -133,9 +135,9 @@ section{position:relative}
 .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1;transition:transform .6s}
 .card:hover .card-img img{transform:scale(1.06)}
 .card-body{padding:26px 24px 24px;display:flex;flex-direction:column;flex:1}
-.card-body h3{font-size:1.3rem;margin-bottom:10px}
+.card-body h3{font-size:1.75rem;margin-bottom:10px}
 .card-body p{font-size:.95rem;flex:1;margin-bottom:20px}
-.specs{border-top:1px solid rgba(45,106,140,.3);padding-top:12px;font-size:1.25rem;font-weight:600;color:var(--brand);font-family:var(--display)}
+.specs{border-top:1px solid rgba(45,106,140,.3);padding-top:12px;font-size:1.3rem;font-weight:500;color:var(--brand)}
 .merch{background:
     linear-gradient(118deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 22%,rgba(0,0,0,0) 34%,rgba(255,255,255,.07) 48%,rgba(0,0,0,0) 62%,rgba(0,0,0,.18) 100%),
     linear-gradient(180deg,#4A4B4D 0%,#3C3D3F 55%,#303132 100%)}
@@ -154,18 +156,18 @@ section{position:relative}
 .philo .sec-head h2{color:var(--cream)}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .pillar{padding:6px 28px;border-left:1px solid rgba(243,234,211,.3)}
-.pillar h4{color:var(--sky);font-size:1.15rem;margin-bottom:10px}
+.pillar h4{color:var(--sky);font-size:1.7rem;margin-bottom:10px}
 .pillar p{font-size:.95rem;font-weight:300;opacity:.92}
 
 /* Banner (alto reducido: antes min-height 440px / padding 50px) */
 .banner{min-height:340px;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px;background-image:linear-gradient(rgba(20,69,95,.45),rgba(20,69,95,.6)),url('img/momento-encuentro.jpg');background-size:cover;background-position:center}
-.banner h2{color:var(--cream);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.5rem);max-width:none;line-height:1.25}
+.banner h2{color:var(--cream);font-style:italic;font-weight:500;font-size:clamp(2.2rem,4.8vw,3.7rem);max-width:none;line-height:1.25}
 .banner h2 span{display:block}
 
 /* Footer */
 footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px 24px 34px}
 .foot-logo{height:130px;width:auto;margin:0 auto 18px;display:block}
-.foot-tag{font-family:var(--display);font-size:1.3rem;margin:10px 0 6px}
+.foot-tag{font-family:var(--display);font-style:italic;font-size:1.8rem;line-height:1.2;margin:10px 0 6px}
 .foot-loc{opacity:.85;font-size:.95rem}
 .foot-links{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:28px 0}
 .foot-links a{color:var(--cream);text-decoration:none;font-weight:500;border-bottom:1px solid rgba(243,234,211,.5);padding-bottom:2px}
@@ -182,17 +184,17 @@ footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px
 nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 .panel{--fg:#fff;position:relative;min-height:min(860px,100vh);display:flex;align-items:center;padding:90px 0;color:var(--fg);overflow:hidden;isolation:isolate}
 .panel .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;width:100%}
-.panel h2{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:0;color:var(--fg);font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:1;margin-bottom:20px}
+.panel h2{font-family:var(--display);font-weight:500;letter-spacing:0;color:var(--fg);font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:1;margin-bottom:20px}
 .panel p{font-size:1.1rem;max-width:44ch}
 .tags{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
 .tags span{border:1px solid currentColor;border-radius:30px;padding:5px 15px;font-size:.88rem}
 .meta{font-weight:600;margin-bottom:8px}
-.price{font-family:var(--display);font-weight:700;font-size:2rem;margin-bottom:20px}
+.price{font-weight:400;font-size:2rem;margin-bottom:20px}
 .bottle{position:relative;z-index:2;justify-self:center}
 .bottle img{display:block;height:min(560px,66vh);width:auto;filter:drop-shadow(0 34px 34px rgba(0,0,0,.35));transform:translateY(var(--py,0px))}
 .drink{position:relative;z-index:1;overflow:hidden;box-shadow:0 26px 54px rgba(0,0,0,.3)}
 .drink img{display:block;width:100%;height:100%;object-fit:cover}
-.big{position:absolute;z-index:-1;font-family:'Cormorant Garamond',serif;font-weight:500;line-height:.8;color:var(--fg);opacity:.11;white-space:nowrap;pointer-events:none;user-select:none}
+.big{position:absolute;z-index:-1;font-family:var(--display);font-weight:500;line-height:.8;color:var(--fg);opacity:.11;white-space:nowrap;pointer-events:none;user-select:none}
 .bot{position:absolute;z-index:-1;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.42;pointer-events:none;animation:sway 11s ease-in-out infinite alternate}
 .bot.b2{animation-duration:15s;animation-direction:alternate-reverse;opacity:.3}
 @keyframes sway{from{transform:translateY(-10px) rotate(-5deg)}to{transform:translateY(12px) rotate(6deg)}}
@@ -241,7 +243,6 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 
 /* Momentos */
 .moments{background:var(--paper)}
-.moments .sec-head h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.6rem,5vw,4rem);letter-spacing:0}
 .mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:270px;grid-auto-flow:dense;gap:12px}
 .mo{position:relative;overflow:hidden;border:0;padding:0;background:var(--blue-bg);display:block;width:100%;height:100%}
 button.mo{cursor:zoom-in}
@@ -264,18 +265,35 @@ button.mo:hover img{transform:scale(1.05)}
 .sent.show{display:block}
 .sent p{margin-bottom:14px}
 
-.opt{font:600 1rem var(--text);padding:15px 28px;background:var(--paper);color:var(--brand-dk);border:1.5px solid var(--brand);border-radius:2px;cursor:pointer}
+
 .serve{background:var(--paper)}
-.recipes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.recipe{border-top:5px solid;background:var(--cream);padding:24px;transition:transform .25s}
-.recipe:hover{transform:translateY(-5px)}
-.recipe h3{margin-bottom:10px;font-size:1.15rem}
+#tragos{padding-bottom:0}
+.recipes{display:grid;grid-template-columns:repeat(4,1fr)}
+.recipe{color:#fff;padding:44px 30px 46px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.recipe h3{color:inherit;font-size:clamp(2.2rem,3vw,2.9rem);line-height:1;margin:22px 0 14px}
+.recipe ul{list-style:none;margin-bottom:20px}
+.recipe li{padding:7px 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.recipe p{font-size:1rem;margin-bottom:22px}
+.recipe p b{display:block;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.35rem;line-height:1.2;margin-bottom:4px}
+.recipe a{margin-top:auto;align-self:flex-start;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
+.r-dry{background:linear-gradient(170deg,#3C86A8,#1B5472)}
+.r-pink{background:linear-gradient(170deg,#CC5E79,#8E3550)}
+.r-ginger{background:linear-gradient(170deg,#E9B44C,#CF8A2B);color:#3E260A}
+.r-exp{background:linear-gradient(170deg,#C9CDEB,#9FA8D8);color:#2B2F55}
+.copa{display:block;height:250px;width:auto;align-self:center;overflow:visible}
+.copa .v{fill:rgba(255,255,255,.16);stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.copa .ice{fill:rgba(255,255,255,.42);stroke:rgba(255,255,255,.85);stroke-width:1.4}
+.copa .gar{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.copa .deco{transform-box:fill-box;transform-origin:50% 80%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.recipe:hover .deco{transform:rotate(-9deg) translateY(-5px)}
+.js .copa .liq{transform:translateY(120px);transition:transform 1.8s .25s cubic-bezier(.3,.6,.2,1)}
+.js .recipe.in .liq{transform:none}
 
 /* Armá tu pedido */
 .builder{background:var(--brand-dk);color:var(--cream)}
 .builder h2{color:var(--cream)}
 .rows{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.rows h3{grid-column:1/-1;color:var(--sky);font-size:1.1rem;margin-top:14px}
+.rows h3{grid-column:1/-1;color:var(--sky);font-size:1.8rem;margin-top:14px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid rgba(243,234,211,.35);transition:background .2s,border-color .2s}
 .row.on{background:rgba(243,234,211,.1);border-color:var(--kraft)}
 .row small{display:block;opacity:.8;font-size:.85rem}
@@ -286,14 +304,14 @@ button.mo:hover img{transform:scale(1.05)}
 .qty button:disabled{opacity:.3;cursor:default}
 .qty output{min-width:1.5ch;text-align:center;font-weight:700}
 .status{margin:24px 0 16px;font-size:1.2rem}
-.status b{font-family:var(--display);font-size:1.7rem;color:var(--kraft)}
+.status b{font-weight:500;font-size:1.7rem;color:var(--kraft)}
 .send[aria-disabled="true"]{opacity:.55}
 
 /* Datos del cliente (discreto: aparece al sumar productos) */
 .checkout{display:none;margin-top:30px;max-width:760px}
 .checkout.open{display:block;animation:fadeIn .6s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}}
-.checkout h3{color:var(--sky);font-size:.85rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px;opacity:.85}
+.checkout h3{font-family:var(--text);color:var(--sky);font-size:.85rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px;opacity:.85}
 .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px;margin-bottom:8px}
 .fields label{display:flex;flex-direction:column;gap:2px;font-size:.78rem;font-weight:400;letter-spacing:.03em;opacity:.85}
 .fields .full{grid-column:1/-1}
@@ -317,6 +335,7 @@ button.mo:hover img{transform:scale(1.05)}
   .pillars{grid-template-columns:repeat(2,1fr);row-gap:34px}
 }
 @media(max-width:1000px){.recipes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.recipes{grid-template-columns:1fr}.recipe{display:grid;grid-template-columns:120px 1fr;gap:0 22px;padding:36px 24px 38px}.recipe p{margin-top:20px}.recipe .copa{height:170px;grid-row:1/3;align-self:start;margin-top:12px}.recipe h3{margin:4px 0 8px;align-self:end}.recipe ul{margin-bottom:18px}.recipe p,.recipe a{grid-column:1/-1}.recipe p{margin-bottom:14px}}
 @media(max-width:800px){
   .sec{padding:70px 0}
   .about{grid-template-columns:1fr;gap:26px}
@@ -354,20 +373,20 @@ button.mo:hover img{transform:scale(1.05)}
   .g-exp .big{font-size:58vw;top:240px}.g-pink .big{font-size:70vw;top:240px}
   .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw;gap:8px}
 }
-@media(max-width:700px){.rows,.recipes,.fields{grid-template-columns:1fr}}
+@media(max-width:700px){.rows,.fields{grid-template-columns:1fr}}
 @media(max-width:600px){
   .products,.merch .products{grid-template-columns:1fr;justify-items:center}
   .card{width:100%;max-width:380px}
   .pillars{grid-template-columns:1fr}
   .wa{bottom:18px;right:18px;width:54px;height:54px}
-  .cartbar{left:14px;bottom:18px;padding:12px 18px}
+  .cartbar{left:14px;bottom:22px;padding:11px 16px;font-size:.92rem}
   .banner{min-height:160px;padding:24px 20px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .panel .bottle,.js .panel .drink,.js .panel .txt,.js .rv{opacity:1;transform:none}
-  .bottle img{transform:none!important}
+  .bottle img,.js .copa .liq{transform:none!important}
 }
 </style>
 </head>
@@ -488,12 +507,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sec serve" id="tragos">
   <div class="wrap">
     <div class="sec-head rv"><h2>Cómo servirlo</h2><p>Un gin tonic para cada estilo, con mucho hielo y un tip para lucirte.</p></div>
-    <div class="recipes">
-      <div class="recipe rv" style="border-color:#2D6A8C"><h3>Dry</h3><p>Tónica y una rodaja de limón. Tip: apretá apenas la rodaja antes de sumarla para liberar su aroma.</p></div>
-      <div class="recipe rv" style="border-color:#6E9E8B"><h3>Pink</h3><p>Tónica, frutos rojos y moras. Tip: usá la fruta congelada, así enfría sin aguar el trago.</p></div>
-      <div class="recipe rv" style="border-color:#D9A968"><h3>Ginger</h3><p>Tónica, una lámina de jengibre y cáscara de naranja. Tip: retorcé la cáscara sobre la copa para perfumarlo.</p></div>
-      <div class="recipe rv" style="border-color:#5B5F95"><h3>Experimental 0,0%</h3><p>Tónica, moras, limón y menta. Tip: dale una palmada suave a la menta para despertar su aroma.</p></div>
-    </div>
+  </div>
+  <div class="recipes">
+    <div class="recipe r-dry rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-dry"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-dry)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="rgba(233,246,250,.55)"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><circle cx="146" cy="40" r="28" fill="#F7DC5C"/><use href="#b-citrico" x="114" y="8" width="64" height="64" class="gar" stroke="#A97F0B"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Dry</h3><ul><li>Tónica</li><li>Una rodaja de limón</li></ul><p><b>El tip</b>Apretá apenas la rodaja antes de sumarla para liberar su aroma.</p><a href="#gin-dry">Ver el gin</a></div>
+    <div class="recipe r-pink rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-pink"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-pink)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="#F58BA0"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><circle cx="74" cy="66" r="11" fill="#7E1230"/><circle cx="98" cy="60" r="12" fill="#A5193F"/><circle cx="122" cy="66" r="11" fill="#5B1030"/><circle cx="87" cy="76" r="9" fill="#C22A50"/><circle cx="111" cy="77" r="9" fill="#8D1638"/><use href="#b-mora" x="116" y="-6" width="62" height="62" class="gar" stroke="#FFE3EA"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Pink</h3><ul><li>Tónica</li><li>Frutos rojos</li><li>Moras</li></ul><p><b>El tip</b>Usá la fruta congelada: así enfría sin aguar el trago.</p><a href="#gin-pink">Ver el gin</a></div>
+    <div class="recipe r-ginger rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-ginger"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-ginger)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="#FBE08A"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><path d="M150 22C176 34 178 62 158 70C142 76 134 60 148 56C158 54 160 66 152 70" fill="none" stroke="#E2661A" stroke-width="9" stroke-linecap="round"/><path d="M52 20C46 6 60-4 72 4C80-4 94 2 92 14C100 24 90 36 78 32C68 40 52 34 52 20Z" fill="#F6E2A8" stroke="#8A5A17" stroke-width="2"/><path d="M60 14c6 2 8 8 7 14M76 10c3 5 3 10 0 15" fill="none" stroke="#8A5A17" stroke-width="1.6" stroke-linecap="round"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Ginger</h3><ul><li>Tónica</li><li>Una lámina de jengibre</li><li>Cáscara de naranja</li></ul><p><b>El tip</b>Retorcé la cáscara sobre la copa para perfumarlo.</p><a href="#gin-ginger">Ver el gin</a></div>
+    <div class="recipe r-exp rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-exp"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-exp)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="#C86A9B"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><use href="#b-menta" x="30" y="-26" width="74" height="74" class="gar" stroke="#2F7A55"/><circle cx="150" cy="42" r="23" fill="#D6E46A"/><use href="#b-citrico" x="124" y="16" width="52" height="52" class="gar" stroke="#6F8416"/><circle cx="84" cy="68" r="11" fill="#4A1F55"/><circle cx="106" cy="66" r="12" fill="#63286C"/><circle cx="96" cy="78" r="9" fill="#381642"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Experimental 0,0%</h3><ul><li>Tónica</li><li>Moras</li><li>Limón y menta</li></ul><p><b>El tip</b>Dale una palmada suave a la menta para despertar su aroma.</p><a href="#gin-exp">Ver el gin</a></div>
   </div>
 </section>
 
@@ -614,7 +633,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <style>
 .spotify{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,300px);justify-content:center;align-items:center;justify-items:center;gap:20px 60px;padding:40px 24px;background:var(--brand-dk);text-align:center}
-.spotify h2{color:var(--cream);font-size:clamp(1.4rem,2.8vw,2rem);max-width:20ch}
+.spotify h2{color:var(--cream);font-size:clamp(1.8rem,3.2vw,2.5rem);max-width:18ch}
 .spotify a{display:inline-block;transition:transform .2s}
 .spotify a:hover{transform:scale(1.1)}
 .spotify a img{display:block;width:80px;height:80px}
