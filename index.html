@@ -24,7 +24,7 @@ document.documentElement.classList.add('js',ok?'age-ok':'age-pending')})();
 <title>Bodega Argentina | Destilados y Bebidas</title>
 <meta name="description" content="Gins de autor destilados en La Plata, Buenos Aires. Tradición argentina, destilados con alma.">
 <link rel="canonical" href="https://bodegaargentina.tiendaar.shop/">
-<meta name="theme-color" content="#14455F">
+<meta name="theme-color" content="#4E6A79">
 <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bodega Argentina">
@@ -42,14 +42,13 @@ document.documentElement.classList.add('js',ok?'age-ok':'age-pending')})();
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#F3EAD3; --cream-2:#EADFC0; --paper:#FBF7EA;
-  --brand:#2D6A8C; --brand-dk:#14455F; --ink:#12384F;
-  --sky:#A8D0D8; --sage:#6E9E8B; --kraft:#D9A968;
-  --dry-bg:#CFE3E8; --sage-bg:#CFE2D6; --kraft-bg:#EBD6B2; --blue-bg:#BCD5E3;
+  --cream:#F2E9CE; --cream-2:#E7DCB9; --paper:#FAF5E6;
+  --brand:#4E6A79; --brand-dk:#38505D; --ink:#2C404B;
+  --sky:#C9D6DB; --pink:#F7ADAF; --kraft:#D5C765; --silver:#E6E7E8; --blue-bg:#C9D6DB;
   --img-ratio:1/1; --display:'Cormorant Garamond',Georgia,serif; --text:'Jost','Helvetica Neue',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:111px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd,127px) - 1px)}
 body{background:var(--cream);color:var(--ink);font-family:var(--text);font-weight:400;font-size:1.04rem;line-height:1.65;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:var(--display);color:var(--brand);font-weight:500;line-height:1.1;letter-spacing:0}
 a{color:inherit}
@@ -57,7 +56,7 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
 /* Aviso de edad: capa por encima; la página existe debajo (Google puede leerla) */
-.gate{position:fixed;inset:0;background:rgba(20,69,95,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.gate{position:fixed;inset:0;background:rgba(44,64,75,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
 .age-pending .gate{display:flex}
 .age-pending,.age-pending body{overflow:hidden}
 .age-pending .wa,.age-pending .cartbar{visibility:hidden}
@@ -75,46 +74,25 @@ a{color:inherit}
 #age-blocked p{margin-bottom:24px}
 
 /* Cabecera: el logo sin fondo toma el color crema de la página y se achica al scrollear */
-header{position:sticky;top:0;z-index:100;background:rgba(243,234,211,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(45,106,140,.25);transition:box-shadow .3s}
-header.small{box-shadow:0 8px 24px rgba(20,69,95,.14)}
+header{position:sticky;top:0;z-index:100;background:rgba(242,233,206,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(78,106,121,.25);transition:box-shadow .3s}
+header.small{box-shadow:0 8px 24px rgba(44,64,75,.14)}
 .head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:8px 24px 14px;max-width:1180px;margin:0 auto;text-align:center}
 .logo{display:block;margin:0 auto;height:100px;width:auto;transition:height .3s}
 header.small .logo{height:52px}
+@media(min-width:901px){header{transition:box-shadow .3s,margin-bottom .3s}header.small{margin-bottom:48px}}
 .menu-btn{display:none}
 nav{display:flex;gap:30px}
 nav a{text-decoration:none;color:var(--brand);font-weight:500;font-size:.95rem;letter-spacing:.04em;padding:4px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
 nav a:hover{border-color:var(--brand)}
 
-/* Portada con video */
-.hero{background:linear-gradient(160deg,#2D6A8C 0%,#14455F 100%);color:var(--cream);position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;min-height:min(820px,calc(100vh - 160px))}
-.hero-txt{align-self:center;padding:80px 60px 80px max(24px,calc((100vw - 1180px)/2 + 24px));position:relative;z-index:1}
-.hero h1{font-family:var(--display);letter-spacing:0;color:var(--cream);font-size:clamp(2.7rem,5.6vw,5.2rem);font-weight:500;max-width:12ch;line-height:1.02}
-.hero h1 em{font-style:italic}
-.hero p{max-width:46ch;margin:28px 0 38px;font-size:1.12rem;font-weight:300}
-.hero-media{position:relative;overflow:hidden}
-.hero-media video{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
-.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid-btn{position:absolute;right:14px;top:14px;z-index:2;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(18,56,79,.35);color:#fff;font-size:.48rem;line-height:1;cursor:pointer;opacity:.75;transition:opacity .2s}
-.vid-btn::after{content:"";position:absolute;inset:-10px}
-.vid-btn:hover{opacity:1}
-.age-ok .hero h1,.age-ok .hero p,.age-ok .hero .btns{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.age-ok .hero p{animation-delay:.25s}.age-ok .hero .btns{animation-delay:.45s}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-weight:500;font-size:.95rem;letter-spacing:.04em;padding:14px 32px;border-radius:2px;border:1.5px solid var(--cream);transition:background .2s,color .2s,transform .2s;cursor:pointer;font-family:var(--text)}
+.btn{display:inline-block;text-decoration:none;font-weight:500;font-size:.95rem;letter-spacing:.04em;padding:13px 28px;border-radius:27px;border:1.5px solid var(--cream);transition:background .2s,color .2s,transform .2s;cursor:pointer;font-family:var(--text)}
 .btn:hover{transform:translateY(-2px)}
 .btn-solid{background:var(--cream);color:var(--brand)}
 .btn-solid:hover{background:var(--paper)}
 .btn-line{color:var(--cream);background:transparent}
-.btn-line:hover{background:rgba(243,234,211,.12)}
-
-/* Cinta de botánicos */
-.strip{background:var(--kraft);color:var(--brand-dk);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.4rem;line-height:1.2}
-.strip div{display:inline-flex;animation:slide 60s linear infinite}
-.strip span{padding:0 22px;display:inline-flex;align-items:center;gap:44px}
-.strip span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand-dk)}
-.strip:hover div{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
+.btn-line:hover{background:rgba(242,233,206,.12)}
 
 /* Secciones */
 section{position:relative}
@@ -127,135 +105,71 @@ section{position:relative}
 .about p{font-size:1.08rem;margin-bottom:18px;max-width:62ch}
 .about .sign{font-family:var(--display);font-size:1.6rem;font-style:italic;font-weight:500;color:var(--brand);border-top:1px solid var(--brand);padding-top:16px;margin-top:28px;display:inline-block}
 
-/* Tarjetas (merch) */
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card{background:var(--paper);border:1px solid rgba(45,106,140,.3);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(20,69,95,.16)}
-.card-img{aspect-ratio:var(--img-ratio);position:relative;overflow:hidden;display:block}
-.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1;transition:transform .6s}
-.card:hover .card-img img{transform:scale(1.06)}
-.card-body{padding:26px 24px 24px;display:flex;flex-direction:column;flex:1}
-.card-body h3{font-size:1.75rem;margin-bottom:10px}
-.card-body p{font-size:.95rem;flex:1;margin-bottom:20px}
-.specs{border-top:1px solid rgba(45,106,140,.3);padding-top:12px;font-size:1.3rem;font-weight:500;color:var(--brand)}
-.merch{background:
-    linear-gradient(118deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 22%,rgba(0,0,0,0) 34%,rgba(255,255,255,.07) 48%,rgba(0,0,0,0) 62%,rgba(0,0,0,.18) 100%),
-    linear-gradient(180deg,#4A4B4D 0%,#3C3D3F 55%,#303132 100%)}
-.merch .sec-head h2{color:#ECECEA}
-.merch .sec-head p{color:#C4C5C6}
-.merch .card{border-color:rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.merch .card:hover{box-shadow:0 22px 46px rgba(0,0,0,.5)}
-.merch .products{grid-template-columns:repeat(3,1fr)}
-.m5{background:var(--blue-bg)}.m6{background:#DADBDC}
-.m1{background:var(--dry-bg)}.m2{background:var(--blue-bg)}.m3{background:var(--sage-bg)}.m4{background:var(--kraft-bg)}
-.buy{display:block;width:100%;margin-top:16px;text-align:center;background:var(--kraft);color:var(--brand-dk);font:600 .9rem var(--text);padding:12px 20px;border:0;border-radius:2px;cursor:pointer;transition:background .2s}
-.buy:hover{background:#C99650}
+/* Merch: foto con la forma de la etiqueta, sin marco */
+.merch{background:#F2E9CE;color:#38505D}
+.merch .sec-head{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:48px}
+.merch .sec-head h2{color:#4E6A79}
+.merch .sec-head p{max-width:46ch;margin:0 0 8px;justify-self:end}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 28px}
+.card{display:flex;flex-direction:column;min-width:0}
+.card-img{--r:26px;position:relative;aspect-ratio:4/5;overflow:hidden;background:#6b6b6c;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 100%/51% 51% no-repeat}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.dos img{cursor:pointer}
+@media(hover:hover){.card:hover .card-img img{transform:scale(1.035)}}
+.dos[data-vista=frente] .v-espalda,.dos[data-vista=espalda] .v-frente{opacity:0;visibility:hidden}
+.vistas{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding-bottom:6px}
+.vistas button{border:0;background:none;color:#fff;font:500 .95rem var(--text);padding:0 12px;min-height:44px;cursor:pointer;opacity:.72}
+.vistas button span{padding-bottom:3px;border-bottom:2px solid transparent}
+.vistas button[aria-pressed=true]{opacity:1}
+.vistas button[aria-pressed=true] span{border-color:#F2E9CE}
+.vistas button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.card-body{display:flex;flex-direction:column;flex:1;padding-top:18px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.card-body h3{font-size:1.6rem;line-height:1.1;color:#38505D}
+.specs{font-size:1.12rem;font-weight:500;color:#38505D;white-space:nowrap}
+.card-body p{font-size:.98rem;line-height:1.45;margin:6px 0 18px;flex:1}
+.compra{display:flex;gap:10px}
+.compra label{position:relative;flex:none}
+.compra select{appearance:none;-webkit-appearance:none;height:46px;padding:0 34px 0 16px;border:1px solid #4E6A79;border-radius:23px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234E6A79' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;color:#38505D;font:500 1rem var(--text);cursor:pointer}
+.buy{flex:1;min-width:0;height:46px;padding:0 14px;border:0;border-radius:23px;background:#4E6A79;color:#fff;font:500 1rem var(--text);cursor:pointer;transition:background .2s}
+.buy:hover{background:#38505D}
+.compra select:focus-visible,.buy:focus-visible{outline:2px solid #38505D;outline-offset:3px}
+.row .zs{display:block;font-weight:500}
+.row .zs:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Filosofía */
-.philo{background:var(--brand-dk);color:var(--cream);background-image:linear-gradient(rgba(20,69,95,.86),rgba(20,69,95,.9)),url('img/fondo-filosofia.jpg');background-size:cover;background-position:center}
+.philo{background:var(--brand-dk);color:var(--cream);background-image:linear-gradient(rgba(44,64,75,.86),rgba(44,64,75,.9)),url('img/fondo-filosofia.jpg');background-size:cover;background-position:center}
 .philo .sec-head h2{color:var(--cream)}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.pillar{padding:6px 28px;border-left:1px solid rgba(243,234,211,.3)}
+.pillar{padding:6px 28px;border-left:1px solid rgba(242,233,206,.3)}
 .pillar h4{color:var(--sky);font-size:1.7rem;margin-bottom:10px}
 .pillar p{font-size:.95rem;font-weight:300;opacity:.92}
 
-/* Banner (alto reducido: antes min-height 440px / padding 50px) */
-.banner{min-height:340px;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px;background-image:linear-gradient(rgba(20,69,95,.45),rgba(20,69,95,.6)),url('img/momento-encuentro.jpg');background-size:cover;background-position:center}
-.banner h2{color:var(--cream);font-style:italic;font-weight:500;font-size:clamp(2.2rem,4.8vw,3.7rem);max-width:none;line-height:1.25}
-.banner h2 span{display:block}
-
 /* Footer */
-footer{background:var(--brand);color:var(--cream);text-align:center;padding:70px 24px 34px}
-.foot-logo{height:130px;width:auto;margin:0 auto 18px;display:block}
+footer{background:var(--cream);color:var(--brand);text-align:center;padding:70px 24px 34px}
+.foot-logo{width:min(340px,100%);height:auto;margin:0 auto 18px;display:block}
 .foot-tag{font-family:var(--display);font-style:italic;font-size:1.8rem;line-height:1.2;margin:10px 0 6px}
 .foot-loc{opacity:.85;font-size:.95rem}
 .foot-links{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:28px 0}
-.foot-links a{color:var(--cream);text-decoration:none;font-weight:500;border-bottom:1px solid rgba(243,234,211,.5);padding-bottom:2px}
-.foot-links a:hover{border-color:var(--cream)}
-.foot-meta{font-size:.82rem;opacity:.7;border-top:1px solid rgba(243,234,211,.25);padding-top:22px;margin-top:34px}
-.responsible{font-size:.8rem;opacity:.75;margin-top:8px}
+.foot-links a{color:var(--brand);text-decoration:none;font-weight:500;border-bottom:1px solid rgba(78,106,121,.5);padding-bottom:2px}
+.foot-links a:hover{border-color:var(--brand)}
+.foot-meta{font-size:.88rem;border-top:1px solid rgba(78,106,121,.3);padding-top:22px;margin-top:34px}
+.responsible{font-size:.88rem;margin-top:8px}
 
 /* WhatsApp flotante */
 .wa{position:fixed;bottom:24px;right:24px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:500;transition:transform .2s}
 .wa:hover{transform:scale(1.08)}
 .wa svg{width:32px;height:32px;fill:#fff}
 
-/* Gins en pantalla grande */
 nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
-.panel{--fg:#fff;position:relative;min-height:min(860px,100vh);display:flex;align-items:center;padding:90px 0;color:var(--fg);overflow:hidden;isolation:isolate}
-.panel .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;width:100%}
-.panel h2{font-family:var(--display);font-weight:500;letter-spacing:0;color:var(--fg);font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:1;margin-bottom:20px}
-.panel p{font-size:1.1rem;max-width:44ch}
-.tags{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
-.tags span{border:1px solid currentColor;border-radius:30px;padding:5px 15px;font-size:.88rem}
-.meta{font-weight:600;margin-bottom:8px}
-.price{font-weight:400;font-size:2rem;margin-bottom:20px}
-.bottle{position:relative;z-index:2;justify-self:center}
-.bottle img{display:block;height:min(560px,66vh);width:auto;filter:drop-shadow(0 34px 34px rgba(0,0,0,.35));transform:translateY(var(--py,0px))}
-.drink{position:relative;z-index:1;overflow:hidden;box-shadow:0 26px 54px rgba(0,0,0,.3)}
-.drink img{display:block;width:100%;height:100%;object-fit:cover}
-.big{position:absolute;z-index:-1;font-family:var(--display);font-weight:500;line-height:.8;color:var(--fg);opacity:.11;white-space:nowrap;pointer-events:none;user-select:none}
-.bot{position:absolute;z-index:-1;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.42;pointer-events:none;animation:sway 11s ease-in-out infinite alternate}
-.bot.b2{animation-duration:15s;animation-direction:alternate-reverse;opacity:.3}
-@keyframes sway{from{transform:translateY(-10px) rotate(-5deg)}to{transform:translateY(12px) rotate(6deg)}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 
-/* Dry: botella grande y copa en círculo */
-.g-dry{background:linear-gradient(140deg,#357997,#12384F)}
-.g-dry .bottle{grid-column:1/6;grid-row:1}
-.g-dry .drink{grid-column:4/7;grid-row:1;align-self:end;width:210px;height:210px;border-radius:50%;z-index:3;border:4px solid #245a78;justify-self:end}
-.g-dry .drink img{object-position:50% 72%}
-.g-dry .txt{grid-column:8/13;grid-row:1}
-.g-dry .bot.b1{width:300px;right:-40px;top:-10px}.g-dry .bot.b2{width:210px;left:3%;bottom:6%}
-
-/* Pink: nombre gigante, botella al centro, copa en franja vertical */
-.g-pink{background:linear-gradient(120deg,#B4526A,#5E2238)}
-.g-pink .big{font-size:38vw;left:50%;top:50%;transform:translate(-50%,-50%);font-style:italic}
-.g-pink .txt{grid-column:1/6;grid-row:1}
-.g-pink .bottle{grid-column:6/10;grid-row:1}
-.g-pink .drink{grid-column:10/13;grid-row:1;height:min(560px,66vh);border-radius:200px}
-.g-pink .drink img{object-position:62% 50%}
-.g-pink .bot.b1{width:330px;left:-70px;bottom:-60px}.g-pink .bot.b2{width:200px;left:42%;top:4%}
-
-/* Ginger: foto redonda grande, con la botella por delante */
-.g-ginger{background:linear-gradient(140deg,#B07B33,#5C3B12)}
-.g-ginger .drink{grid-column:1/6;grid-row:1;width:min(420px,34vw);height:min(420px,34vw);border-radius:50%;justify-self:start}
-.g-ginger .drink img{object-position:50% 28%}
-.g-ginger .bottle{grid-column:5/8;grid-row:1}
-.g-ginger .txt{grid-column:8/13;grid-row:1}
-.g-ginger .bot.b1{width:320px;right:-50px;bottom:-30px}.g-ginger .bot.b2{width:200px;right:7%;top:5%}
-
-/* Experimental: el único claro */
-.g-exp{--fg:#2B2F55;background:linear-gradient(140deg,#E3E6F1,#B9C3DF)}
-.g-exp .big{font-size:33vw;right:-2vw;top:50%;transform:translateY(-50%);opacity:.1}
-.g-exp .txt{grid-column:2/8;grid-row:1}
-.g-exp .bottle{grid-column:8/13;grid-row:1}
-.g-exp .btn-solid{background:#2B2F55;border-color:#2B2F55;color:#fff}
-.g-exp .btn-solid:hover{background:#3d4275}
-.g-exp .bot.b1{width:250px;left:-40px;top:5%}.g-exp .bot.b2{width:230px;right:3%;bottom:3%;opacity:.4}
-
-/* Entrada al hacer scroll (solo si hay JS) */
-.js .panel .bottle,.js .panel .drink,.js .panel .txt,.js .rv{opacity:0;transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .panel .bottle{transform:translateY(60px)}
-.js .panel .drink{transform:scale(.94);transition-delay:.25s}
-.js .panel .txt{transform:translateY(34px);transition-delay:.15s}
-.js .rv{transform:translateY(28px)}
-.js .panel.in .bottle,.js .panel.in .drink,.js .panel.in .txt,.js .rv.in{opacity:1;transform:none}
-
-/* Momentos */
-.moments{background:var(--paper)}
-.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:270px;grid-auto-flow:dense;gap:12px}
-.mo{position:relative;overflow:hidden;border:0;padding:0;background:var(--blue-bg);display:block;width:100%;height:100%}
-button.mo{cursor:zoom-in}
-.mo.t,.mo.g{grid-row:span 2}.mo.g{grid-column:span 2}.mo.w{grid-column:span 2}
-.mo img,.mo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-button.mo:hover img{transform:scale(1.05)}
-.moments-foot{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.moments .btn{border-color:var(--brand);color:var(--brand)}
-.moments .btn:hover{background:var(--brand);color:var(--paper)}
 #lb{border:0;padding:0;background:transparent;margin:auto;max-width:94vw;max-height:94vh}
 #lb::backdrop{background:rgba(12,40,56,.92)}
 #lb img{display:block;max-width:94vw;max-height:88vh;width:auto;height:auto}
-#lb button{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:rgba(18,56,79,.7);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+#lb button{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:rgba(44,64,75,.7);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
 
 /* Pedido guardado */
 .saved{font-size:.95rem;opacity:.9;margin:-6px 0 6px;display:none}
@@ -266,36 +180,13 @@ button.mo:hover img{transform:scale(1.05)}
 .sent p{margin-bottom:14px}
 
 
-.serve{background:var(--paper)}
-#tragos{padding-bottom:0}
-.recipes{display:grid;grid-template-columns:repeat(4,1fr)}
-.recipe{color:#fff;padding:44px 30px 46px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.recipe h3{color:inherit;font-size:clamp(2.2rem,3vw,2.9rem);line-height:1;margin:22px 0 14px}
-.recipe ul{list-style:none;margin-bottom:20px}
-.recipe li{padding:7px 0;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
-.recipe p{font-size:1rem;margin-bottom:22px}
-.recipe p b{display:block;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.35rem;line-height:1.2;margin-bottom:4px}
-.recipe a{margin-top:auto;align-self:flex-start;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
-.r-dry{background:linear-gradient(170deg,#3C86A8,#1B5472)}
-.r-pink{background:linear-gradient(170deg,#CC5E79,#8E3550)}
-.r-ginger{background:linear-gradient(170deg,#E9B44C,#CF8A2B);color:#3E260A}
-.r-exp{background:linear-gradient(170deg,#C9CDEB,#9FA8D8);color:#2B2F55}
-.copa{display:block;height:250px;width:auto;align-self:center;overflow:visible}
-.copa .v{fill:rgba(255,255,255,.16);stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.copa .ice{fill:rgba(255,255,255,.42);stroke:rgba(255,255,255,.85);stroke-width:1.4}
-.copa .gar{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.copa .deco{transform-box:fill-box;transform-origin:50% 80%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.recipe:hover .deco{transform:rotate(-9deg) translateY(-5px)}
-.js .copa .liq{transform:translateY(120px);transition:transform 1.8s .25s cubic-bezier(.3,.6,.2,1)}
-.js .recipe.in .liq{transform:none}
-
 /* Armá tu pedido */
 .builder{background:var(--brand-dk);color:var(--cream)}
 .builder h2{color:var(--cream)}
 .rows{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .rows h3{grid-column:1/-1;color:var(--sky);font-size:1.8rem;margin-top:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid rgba(243,234,211,.35);transition:background .2s,border-color .2s}
-.row.on{background:rgba(243,234,211,.1);border-color:var(--kraft)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid rgba(242,233,206,.35);transition:background .2s,border-color .2s}
+.row.on{background:rgba(242,233,206,.1);border-color:var(--kraft)}
 .row small{display:block;opacity:.8;font-size:.85rem}
 .row select{margin-top:6px;font:500 .85rem var(--text);padding:4px 8px;background:var(--cream);color:var(--brand-dk);border:0;border-radius:2px}
 .qty{display:flex;align-items:center;gap:12px}
@@ -315,14 +206,14 @@ button.mo:hover img{transform:scale(1.05)}
 .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px;margin-bottom:8px}
 .fields label{display:flex;flex-direction:column;gap:2px;font-size:.78rem;font-weight:400;letter-spacing:.03em;opacity:.85}
 .fields .full{grid-column:1/-1}
-.fields input,.fields select,.fields textarea{font:400 1rem var(--text);padding:8px 2px;border:0;border-bottom:1px solid rgba(243,234,211,.4);border-radius:0;background:transparent;color:var(--cream);width:100%;transition:border-color .2s}
+.fields input,.fields select,.fields textarea{font:400 1rem var(--text);padding:8px 2px;border:0;border-bottom:1px solid rgba(242,233,206,.4);border-radius:0;background:transparent;color:var(--cream);width:100%;transition:border-color .2s}
 .fields select option{color:var(--brand-dk)}
 .fields input:focus,.fields select:focus,.fields textarea:focus{outline:none;border-bottom-color:var(--kraft)}
 .fields input:-webkit-autofill{-webkit-text-fill-color:var(--cream);box-shadow:0 0 0 40px var(--brand-dk) inset}
 .fields textarea{min-height:56px;resize:vertical}
 .err{color:#F2B8A8;font-size:.9rem;min-height:1.4em;margin:8px 0}
 .checkout .send{font-family:var(--text);background:transparent;color:var(--cream);margin-top:6px}
-.checkout .send:hover{background:rgba(243,234,211,.14)}
+.checkout .send:hover{background:rgba(242,233,206,.14)}
 
 /* Mini carrito flotante */
 .cartbar{position:fixed;left:24px;bottom:24px;z-index:500;display:none;background:var(--kraft);color:var(--brand-dk);padding:14px 24px;border-radius:40px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3)}
@@ -331,17 +222,14 @@ button.mo:hover img{transform:scale(1.05)}
 @keyframes bump{40%{transform:scale(1.14)}}
 
 @media(max-width:1100px){
-  .products,.merch .products{grid-template-columns:repeat(2,1fr)}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pillars{grid-template-columns:repeat(2,1fr);row-gap:34px}
 }
-@media(max-width:1000px){.recipes{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.recipes{grid-template-columns:1fr}.recipe{display:grid;grid-template-columns:120px 1fr;gap:0 22px;padding:36px 24px 38px}.recipe p{margin-top:20px}.recipe .copa{height:170px;grid-row:1/3;align-self:start;margin-top:12px}.recipe h3{margin:4px 0 8px;align-self:end}.recipe ul{margin-bottom:18px}.recipe p,.recipe a{grid-column:1/-1}.recipe p{margin-bottom:14px}}
 @media(max-width:800px){
   .sec{padding:70px 0}
   .about{grid-template-columns:1fr;gap:26px}
 }
 @media(max-width:900px){
-  html{scroll-padding-top:66px}
   /* Menú de celular: fijo arriba y desplegable */
   .js .head{flex-direction:row;justify-content:space-between;padding:8px 20px;gap:12px;flex-wrap:wrap}
   .js .logo,.js header.small .logo{height:50px;margin:0}
@@ -350,43 +238,162 @@ button.mo:hover img{transform:scale(1.05)}
   .menu-btn[aria-expanded="true"] i{height:2px;border-bottom:0}
   .js nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:8px;text-align:left}
   .js nav.open{display:flex}
-  .js nav a{padding:13px 0;font-size:1.08rem;border-bottom:1px solid rgba(45,106,140,.2)}
-  /* Portada: video a pantalla completa con el texto encima */
-  .hero{grid-template-columns:1fr;min-height:calc(100svh - 67px)}
-  .hero-media{position:absolute;inset:0}
-  .hero-media video{-webkit-mask-image:none;mask-image:none}
-  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,56,79,.25) 0%,rgba(18,56,79,.5) 40%,rgba(18,56,79,.92) 100%)}
-  .hero-txt{align-self:end;padding:60px 24px 90px}
-  .hero p{margin:18px 0 26px;font-weight:400}
-  /* Gins */
-  .panel{min-height:0;padding:64px 0}
-  .panel .wrap{grid-template-columns:1fr 1fr;row-gap:34px}
-  .panel .txt{grid-column:1/-1!important;grid-row:2!important;padding:0!important}
-  .panel .bottle{grid-row:1!important}
-  .bottle img{height:380px}
-  .g-dry .bottle{grid-column:1/-1;justify-self:start;margin-left:8%}
-  .g-dry .drink{grid-column:1/-1;width:170px;height:170px}
-  .g-pink .bottle{grid-column:1}.g-pink .drink{grid-column:2;height:380px}
-  .g-ginger .drink{grid-column:1/-1;width:200px;height:200px}
-  .g-ginger .bottle{grid-column:1/-1;justify-self:end}
-  .g-exp .bottle{grid-column:1/-1}
-  .g-exp .big{font-size:58vw;top:240px}.g-pink .big{font-size:70vw;top:240px}
-  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw;gap:8px}
+  .js nav a{padding:13px 0;font-size:1.08rem;border-bottom:1px solid rgba(78,106,121,.2)}
 }
 @media(max-width:700px){.rows,.fields{grid-template-columns:1fr}}
 @media(max-width:600px){
-  .products,.merch .products{grid-template-columns:1fr;justify-items:center}
-  .card{width:100%;max-width:380px}
+  .merch .sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:32px}.merch .sec-head p{justify-self:start}
+  .products{gap:36px 14px}.card-img{--r:16px}.card-top{flex-direction:column;gap:2px}.card-body{padding-top:12px}.card-body h3{font-size:1.32rem}.card-body p{font-size:.92rem;margin-bottom:14px}.compra{flex-wrap:wrap;gap:8px}.compra label,.compra select,.buy{width:100%;flex:1 1 100%}
   .pillars{grid-template-columns:1fr}
   .wa{bottom:18px;right:18px;width:54px;height:54px}
   .cartbar{left:14px;bottom:22px;padding:11px 16px;font-size:.92rem}
-  .banner{min-height:160px;padding:24px 20px}
+}
+
+/* Esquinas de etiqueta: la forma propia de la bodega */
+.notch{--r:24px;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .7px)) 100% 100%/51% 51% no-repeat}
+
+/* Portada con video */
+.hero{background:var(--brand-dk);color:var(--cream);position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;min-height:clamp(520px,calc(100svh - 176px),820px)}
+.hero-txt{align-self:center;position:relative;z-index:1;padding:56px 48px 56px max(24px,calc((100vw - 1180px)/2 + 24px))}
+.hero h1{color:inherit;font-size:clamp(2.9rem,4.8vw,4.7rem);line-height:1.04}
+.hero h1 em{font-style:italic;display:block}
+.hero p{max-width:42ch;margin:24px 0 32px;font-size:1.15rem;line-height:1.5}
+.hero-media{position:relative;overflow:hidden}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Los cuatro gins: un color por gin. Tocar un nombre o deslizar cambia portada y ficha a la vez */
+.c-dry{--c:#4E6A79;--t:#fff;--b:#F2E9CE;--bt:#38505D}
+.c-pink{--c:#F7ADAF;--t:#4A2530;--b:#4A2530;--bt:#fff}
+.c-ginger{--c:#D5C765;--t:#3B3510;--b:#3B3510;--bt:#fff}
+.c-exp{--c:#E6E7E8;--t:#38505D;--b:#4E6A79;--bt:#fff}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;isolation:isolate;background:var(--c);color:var(--t);display:flex;align-items:center;min-height:clamp(480px,calc(100svh - 236px),740px)}
+.slide .wrap{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding-top:28px;padding-bottom:28px}
+.slide h2{font-size:clamp(3rem,6.4vw,5.8rem);line-height:.95;color:inherit;max-width:9ch}
+.slide .frase{font-size:1.15rem;line-height:1.5;max-width:38ch;margin:20px 0 24px}
+.slide .cta{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.precio{font-size:1.7rem;font-weight:500;line-height:1}
+.add{height:50px;padding:0 30px;border:0;border-radius:25px;background:var(--b);color:var(--bt);font:500 1.05rem var(--text);cursor:pointer;transition:transform .2s}
+.add:hover{transform:translateY(-2px)}
+.ver{font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px;padding:12px 0}
+.slide :focus-visible,.ficha :focus-visible{outline-color:currentColor}
+.pic{position:relative;justify-self:center}
+.pic img{position:relative;z-index:1;display:block;height:clamp(360px,calc(100svh - 300px),620px);width:auto;filter:drop-shadow(0 26px 26px rgba(30,30,30,.32))}
+.pic svg{position:absolute;left:50%;top:50%;width:min(760px,64vw);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);fill:none;stroke:var(--t);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.34;pointer-events:none}
+
+/* Selector: cuatro campos de color */
+.picker{position:sticky;top:calc(var(--hd,127px) - 1px);z-index:20;display:grid;grid-template-columns:repeat(4,1fr)}
+.picker button{border:0;background:var(--c);color:var(--t);min-height:60px;padding:8px 6px;font:500 1.08rem var(--text);cursor:pointer;position:relative;white-space:nowrap}
+.picker button span{padding-bottom:4px;border-bottom:2px solid transparent;transition:border-color .2s}
+.picker button:hover span,.picker button[aria-pressed=true] span{border-color:currentColor}
+.picker button:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+
+/* Ficha de cada gin */
+.fichas{padding:64px 0 76px}
+.ficha{scroll-margin-top:110px}
+.js .ficha:not(.on){display:none}
+.js .ficha.on{animation:fadeIn .5s ease both}
+.ficha .wrap{display:grid;grid-template-columns:.8fr 1.15fr 1fr;gap:48px;align-items:start}
+.foto{aspect-ratio:4/5;background:var(--c);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--t)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto .copa{height:74%;width:auto;overflow:visible}
+.copa .v{fill:rgba(255,255,255,.4);stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.copa .ice{fill:rgba(255,255,255,.42);stroke:rgba(255,255,255,.85);stroke-width:1.4}
+.copa .gar{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ficha h2{font-size:clamp(2.2rem,3.6vw,3.1rem);color:var(--brand)}
+.ficha .desc{margin:14px 0 20px;font-size:1.08rem;line-height:1.55}
+.ficha dl{border-top:1px solid rgba(78,106,121,.4);margin-bottom:24px}
+.ficha dl div{display:grid;grid-template-columns:6.4em 1fr;gap:14px;padding:9px 0;border-bottom:1px solid rgba(78,106,121,.4);line-height:1.4}
+.ficha dt{color:var(--brand);font-weight:500}
+.ficha .cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ficha .add{background:var(--brand);color:#fff}
+.gt{background:var(--c);color:var(--t);padding:30px 30px 28px}
+.gt h3,.mas h3{font-size:1.75rem;color:inherit}
+.gt ul{list-style:none;margin:8px 0 12px}
+.gt p{line-height:1.45}
+.mas{margin-top:22px}
+.mas summary{cursor:pointer;font-weight:500;color:var(--brand);padding:10px 0;min-height:44px}
+.mas li{list-style:none;padding:9px 0;border-top:1px solid rgba(78,106,121,.3);line-height:1.4;font-size:.98rem}
+.mas b{display:block;font-weight:500}
+
+/* Copa Challenger: videos y fotos */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:960px;margin:0 auto}
+.reel{--r:22px;position:relative;aspect-ratio:9/16;overflow:hidden;background:#0B2A2C}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+.reel button::before{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;background:var(--cream);transition:transform .25s}
+.reel button::after{content:"";position:absolute;left:50%;top:50%;margin:-12px 0 0 -7px;border:solid transparent;border-width:12px 0 12px 20px;border-left-color:var(--brand)}
+.reel button:hover::before{transform:scale(1.1)}
+.reel button:focus-visible{outline:4px solid var(--kraft);outline-offset:-10px}
+.fotos{display:grid;grid-template-columns:1.5fr 1.5fr .67fr;gap:14px;margin-top:44px}
+.mo{position:relative;overflow:hidden;border:0;padding:0;background:var(--blue-bg);display:block;width:100%;height:330px;cursor:zoom-in}
+.mo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mo:hover img{transform:scale(1.04)}
+.moments-foot{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.moments .btn{border-color:var(--brand);color:var(--brand)}
+.moments .btn:hover{background:var(--brand);color:#fff}
+
+/* Bares y eventos */
+.bares{background:var(--kraft);color:#3B3510;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.bares>img{width:100%;height:100%;aspect-ratio:1500/1146;object-fit:cover;object-position:50% 30%;display:block}
+.bares>div{padding:72px max(24px,calc((100vw - 1180px)/2 + 24px)) 72px 60px}
+.bares h2{color:inherit;font-size:clamp(2.3rem,4.2vw,3.4rem)}
+.bares p{margin:16px 0 20px;max-width:46ch}
+.bares ul{list-style:none;margin-bottom:28px;border-top:1px solid rgba(59,53,16,.45)}
+.bares li{display:grid;grid-template-columns:7.4em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(59,53,16,.45);line-height:1.4}
+.bares li b{font-weight:500}
+.bares .btn{background:#3B3510;border-color:#3B3510;color:#fff}
+
+/* Nosotros con video */
+.nos{background:var(--paper)}
+.nos .about{grid-template-columns:.7fr 1.3fr;align-items:center}
+.nos-vid{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--brand)}
+.nos-vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-btn{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(44,64,75,.7);color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
+
+/* Merch dentro del pedido */
+.rows details{grid-column:1/-1}
+.rows summary{cursor:pointer;color:var(--cream);font:500 1.8rem/1.1 var(--display);padding:16px 0;border-top:1px solid rgba(242,233,206,.35);border-bottom:1px solid rgba(242,233,206,.35)}
+.rows .sub{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+
+@media(max-width:1000px){
+  .ficha .wrap{grid-template-columns:.8fr 1.2fr;gap:32px}.ficha .lado{grid-column:1/-1}
+}
+@media(max-width:900px){
+  .slide{min-height:0}
+  .hero{grid-template-columns:1fr;min-height:calc(100svh - 66px)}
+  .hero-media{position:absolute;inset:0}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,64,75,.05) 0%,rgba(44,64,75,.2) 30%,rgba(44,64,75,.72) 55%,rgba(44,64,75,.94) 85%);pointer-events:none}
+  .hero-txt{align-self:end;padding:60px 24px 88px}
+  .hero h1{font-size:clamp(2.6rem,11.6vw,5rem);max-width:12ch}.hero p{margin:16px 0 24px;font-size:1.08rem}
+  .vid-btn{top:16px;bottom:auto;right:16px;z-index:2}
+  .slide .wrap{grid-template-columns:1fr 42%;grid-template-rows:auto 1fr auto;gap:0 12px;padding-top:26px;padding-bottom:28px}
+  .slide .wrap>div:first-child{display:contents}
+  .slide h2{grid-column:1/-1;max-width:none;position:relative;z-index:2}
+  .slide .frase{align-self:end}.slide .cta{align-self:start}
+  .slide .frase,.slide .cta{grid-column:1}
+  .slide h2{font-size:clamp(2.5rem,11.5vw,4.6rem)}
+  .slide .frase{font-size:1.05rem;margin:14px 0 18px}
+  .slide .cta{flex-direction:column;align-items:flex-start;gap:14px}
+  .pic{grid-column:2;grid-row:2/4;padding-top:16px}.pic img{height:auto;width:min(100%,190px)}.pic svg{width:420px}
+  .picker button{min-height:52px;font-size:1rem}
+  .fichas{padding:40px 0 56px}
+  .bares{grid-template-columns:1fr}.bares>img{height:auto}.bares>div{padding:48px 24px 56px}
+  .nos .about{grid-template-columns:1fr}.nos-vid{max-width:420px;width:100%}
+}
+@media(max-width:700px){
+  .ficha .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.foto{aspect-ratio:4/3}.foto img{object-position:50% 40%}.c-exp .foto img{object-position:50% 0}
+  .rows .sub{grid-template-columns:1fr}
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:0 24px;scroll-padding:24px;scrollbar-width:none}
+  .reel{flex:0 0 74%;scroll-snap-align:start}
+  .fotos{grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}.mo{height:44vw}.mo:first-child{grid-column:1/-1;height:58vw}
+  .pillars{grid-template-columns:1fr 1fr!important;gap:26px 0}.pillar{padding:0 14px}.pillar h4{font-size:1.4rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .panel .bottle,.js .panel .drink,.js .panel .txt,.js .rv{opacity:1;transform:none}
-  .bottle img,.js .copa .liq{transform:none!important}
+  .js .rv{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -418,39 +425,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#inicio" aria-label="Bodega Argentina, inicio"><img src="img/bodegadinfondonegro3.png" alt="Bodega Argentina - Destilados y Bebidas" class="logo" width="1446" height="534"></a>
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menú"><i aria-hidden="true"></i>Menú</button>
     <nav aria-label="Principal" id="nav">
-      <a href="#nosotros">Nosotros</a><a href="#gins">Nuestros gins</a><a href="#tragos">Cómo servirlo</a><a href="#filosofia">Filosofía</a><a href="#merch">Merch</a><a href="#caja">Armá tu pedido</a><a href="#momentos">Momentos</a>
+      <a href="#carta">Nuestros gins</a><a href="#caja">Armá tu pedido</a><a href="#momentos">Copa Challenger</a><a href="#bares">Bares y eventos</a><a href="#merch">Merch</a><a href="#nosotros">Nosotros</a>
     </nav>
   </div>
 </header>
-
-<section class="hero" id="inicio">
-  <div class="hero-txt">
-    <h1>Tradición argentina, <em>destilados con alma</em></h1>
-    <p>Gins de autor destilados en alambique de cobre en La Plata, con botánicos seleccionados a mano y sin aditivos artificiales.</p>
-    <div class="btns">
-      <a class="btn btn-solid" href="#gins">Conocer los gins</a>
-      <a class="btn btn-line" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20consultar%20sobre%20los%20gins%20de%20Bodega%20Argentina" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
-    </div>
-  </div>
-  <div class="hero-media">
-    <video id="hero-video" muted loop playsinline preload="metadata" poster="img/portada-bodega.jpg" aria-label="La barra de Bodega Argentina: botellas, un trago recién servido y el equipo"><source src="img/portada-bodega.mp4" type="video/mp4"></video>
-    <button type="button" class="vid-btn" id="vid-btn" aria-label="Pausar video">❚❚</button>
-  </div>
-</section>
-
-<div class="strip" aria-hidden="true"><div id="strip"></div></div>
-
-<section class="sec" id="nosotros">
-  <div class="wrap about rv">
-    <h2>Una bodega como lugar de guarda, creación y encuentro</h2>
-    <div>
-      <p>Bodega Argentina nace en 2025 en La Plata, Buenos Aires, con una premisa clara: un producto de calidad superior y una innovación sin igual en el mundo de los destilados.</p>
-      <p>No seguimos recetas preexistentes. Cada línea es el resultado de una exploración constante de botánicos, perfiles sensoriales y técnicas de destilación lenta.</p>
-      <p>Hoy destilamos nuestros propios gins y trabajamos para sumar vodka, whisky y bebidas de otros productores que compartan nuestros estándares.</p>
-      <span class="sign">Del suelo argentino a tu copa</span>
-    </div>
-  </div>
-</section>
 
 <!-- Botánicos ilustrados -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -461,58 +439,189 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <symbol id="b-mora" viewBox="0 0 200 200"><circle cx="78" cy="84" r="14"/><circle cx="104" cy="80" r="14"/><circle cx="128" cy="90" r="14"/><circle cx="66" cy="108" r="14"/><circle cx="92" cy="105" r="14"/><circle cx="118" cy="112" r="14"/><circle cx="76" cy="131" r="14"/><circle cx="102" cy="134" r="14"/><circle cx="124" cy="138" r="13"/><circle cx="90" cy="156" r="13"/><circle cx="112" cy="159" r="12"/><path d="M102 66C100 48 106 32 120 18M102 66C84 60 72 50 66 36c16 0 30 10 36 30ZM102 66c18 0 34-6 44-20-18-4-36 4-44 20ZM74 42c10 6 18 14 28 24M140 49c-14 4-26 10-38 17"/></symbol>
   <symbol id="b-menta" viewBox="0 0 200 200"><path d="M100 190C102 140 98 90 102 40"/><path d="M101 60C80 56 72 34 80 12c20 8 28 28 21 48ZM101 60c4-22 20-36 42-34-2 22-20 36-42 34ZM100 108C74 114 48 100 40 74c28-6 52 8 60 34ZM100 108c8-26 32-40 60-34-8 26-34 40-60 34ZM101 156c-24 6-46-6-54-28 24-6 46 4 54 28ZM101 156c8-22 30-34 54-28-8 22-30 34-54 28Z"/><path d="M84 20l17 40M136 32l-35 28M50 80l50 28M150 80l-50 28M56 134l45 22M146 134l-45 22"/></symbol>
 </svg>
+<section class="hero" id="inicio">
+  <div class="hero-txt"><h1>Tradición argentina, <em>destilados con alma</em></h1>
+    <p>Gins de autor destilados en alambique de cobre en La Plata, con botánicos seleccionados a mano y sin aditivos artificiales.</p>
+    <div class="btns"><a class="btn btn-solid" href="#carta">Conocer los gins</a><a class="btn btn-line" href="#caja">Armar mi pedido</a></div></div>
+  <div class="hero-media"><video id="hero-video" muted loop playsinline preload="auto" poster="img/portada-bodega.jpg" aria-label="La barra de Bodega Argentina: un gin tonic recién servido y el equipo"><source src="img/portada-bodega.mp4" type="video/mp4"></video><button type="button" class="vid-btn" id="vid-btn" aria-label="Pausar video">❚❚</button></div>
+</section>
+
+<section class="carta" id="carta" aria-label="Nuestros cuatro gins">
+  <div class="track" id="track" tabindex="-1">
+    <div class="slide c-dry"><div class="wrap">
+      <div><h2>Dry Gin Contemporáneo</h2><p class="frase">Seco y equilibrado, con el enebro al frente.</p>
+        <div class="cta"><span class="precio" data-price="dry">$15.000</span><button type="button" class="add" data-add="dry">Agregar</button><a class="ver" href="#gin-dry">Ver ficha</a></div></div>
+      <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-citrico"/></svg><picture><source srcset="img/gin-dry.avif" type="image/avif"><img src="img/gin-dry.png" alt="Botella de Dry Gin Contemporáneo" width="377" height="860" loading="lazy"></picture></div>
+    </div></div>
+    <div class="slide c-pink"><div class="wrap">
+      <div><h2>Gin Pink</h2><p class="frase">Fresco y floral, con el color natural del hibiscus.</p>
+        <div class="cta"><span class="precio" data-price="pink">$15.000</span><button type="button" class="add" data-add="pink">Agregar</button><a class="ver" href="#gin-pink">Ver ficha</a></div></div>
+      <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-hibiscus"/></svg><picture><source srcset="img/gin-pink.avif" type="image/avif"><img src="img/gin-pink.png" alt="Botella de Gin Pink" width="377" height="860" loading="lazy"></picture></div>
+    </div></div>
+    <div class="slide c-ginger"><div class="wrap">
+      <div><h2>Gin Ginger</h2><p class="frase">Cítrico y vibrante, con el picante sutil del jengibre.</p>
+        <div class="cta"><span class="precio" data-price="ginger">$15.000</span><button type="button" class="add" data-add="ginger">Agregar</button><a class="ver" href="#gin-ginger">Ver ficha</a></div></div>
+      <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-jengibre"/></svg><picture><source srcset="img/gin-ginger.avif" type="image/avif"><img src="img/gin-ginger.png" alt="Botella de Gin Ginger" width="377" height="860" loading="lazy"></picture></div>
+    </div></div>
+    <div class="slide c-exp"><div class="wrap">
+      <div><h2>Gin Experimental 0,0%</h2><p class="frase">Todo el ritual del gin tonic, sin alcohol.</p>
+        <div class="cta"><span class="precio" data-price="exp">$17.000</span><button type="button" class="add" data-add="exp">Agregar</button><a class="ver" href="#gin-exp">Ver ficha</a></div></div>
+      <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-menta"/></svg><picture><source srcset="img/gin-experimental.avif" type="image/avif"><img src="img/gin-experimental.png" alt="Botella de Gin Experimental 0,0%" width="377" height="860" loading="lazy"></picture></div>
+    </div></div>
+  </div>
+</section>
 
 <main id="gins">
-<section class="panel g-dry" id="gin-dry">
-  
-  <svg class="bot b1" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-enebro"/></svg><svg class="bot b2" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-citrico"/></svg>
-  <div class="wrap">
-    <div class="bottle"><img src="img/gin-dry.png" alt="Botella de Dry Gin Contemporáneo" width="377" height="860" loading="lazy"></div>
-    <div class="drink"><img src="img/trago-dry.jpg" alt="Copa servida con hielo y cítrico" width="619" height="1100" loading="lazy"></div>
-    <div class="txt"><h2>Dry Gin Contemporáneo</h2><p>Seco y equilibrado, con el enebro expresándose con claridad entre notas cítricas y especiadas. Una estructura firme, ideal para coctelería clásica y propuestas modernas.</p><div class="tags"><span>Enebro</span><span>Cítricos</span><span>Especias</span></div><div class="meta">500 ml · 45% ABV · La Plata</div><div class="price" data-price="dry">$15.000</div>
-    <button class="btn btn-solid" data-add="dry">Agregar al pedido</button></div>
+  <div class="picker" id="picker" role="group" aria-label="Elegí un gin"><button type="button" class="c-dry" aria-pressed="true"><span>Dry</span></button><button type="button" class="c-pink" aria-pressed="false"><span>Pink</span></button><button type="button" class="c-ginger" aria-pressed="false"><span>Ginger</span></button><button type="button" class="c-exp" aria-pressed="false"><span>0.0% ALC</span></button></div>
+  <div class="fichas">
+    <article class="ficha c-dry on" id="gin-dry"><div class="wrap">
+      <div class="foto notch"><img src="img/trago-dry.jpg" alt="Copa de gin tonic con hielo y cítrico" width="619" height="1100" loading="lazy"></div>
+      <div><h2>Dry Gin Contemporáneo</h2><p class="desc">El enebro se expresa con claridad entre notas cítricas y especiadas. De estructura firme, es ideal para coctelería clásica y propuestas modernas.</p>
+        <dl><div><dt>Perfil</dt><dd>Seco, limpio y equilibrado</dd></div><div><dt>Notas</dt><dd>Enebro, cítricos y especias</dd></div><div><dt>Ideal para</dt><dd>Coctelería clásica y moderna</dd></div><div><dt>Botella</dt><dd>500 ml, 45% de alcohol</dd></div></dl>
+        <div class="cta"><span class="precio" data-price="dry">$15.000</span><button type="button" class="add" data-add="dry">Agregar al pedido</button></div></div>
+      <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica y una rodaja de limón.</p><p>Apretá apenas la rodaja antes de sumarla para liberar su aroma.</p></div>
+        <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Martini Seco</b>60 ml de gin, 10 ml de vermú seco, aceituna o twist de limón.</li><li><b>Negroni</b>30 ml de gin, 30 ml de Campari, 30 ml de vermú rosso, cáscara de naranja.</li><li><b>Bramble</b>50 ml de gin, 20 ml de jugo de limón, 15 ml de jarabe, licor de mora.</li></ul></details></div>
+    </div></article>
+    <article class="ficha c-pink" id="gin-pink"><div class="wrap">
+      <div class="foto notch"><img src="img/trago-pink.jpg" alt="Copa de gin tonic con hielo y frutos rojos" width="734" height="1100" loading="lazy"></div>
+      <div><h2>Gin Pink</h2><p class="desc">El hibiscus aporta su color natural y un delicado carácter floral, integrado con matices cítricos en un perfil ligero y refrescante.</p>
+        <dl><div><dt>Perfil</dt><dd>Fresco, ligero y aromático</dd></div><div><dt>Notas</dt><dd>Hibiscus, flores y cítricos</dd></div><div><dt>Color</dt><dd>Natural, del hibiscus</dd></div><div><dt>Botella</dt><dd>500 ml, 45% de alcohol</dd></div></dl>
+        <div class="cta"><span class="precio" data-price="pink">$15.000</span><button type="button" class="add" data-add="pink">Agregar al pedido</button></div></div>
+      <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica, frutos rojos y moras.</p><p>Usá la fruta congelada: así enfría sin aguar el trago.</p></div>
+        <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Rosita Spritz</b>40 ml de gin, soda, jugo de arándano, rodaja de lima.</li><li><b>Flor de Jazmín</b>50 ml de gin, 20 ml de jugo de limón, 15 ml de jarabe de rosas, clara de huevo.</li><li><b>Pink Collins</b>50 ml de gin, 25 ml de jugo de limón, 20 ml de jarabe, soda, flores comestibles.</li></ul></details></div>
+    </div></article>
+    <article class="ficha c-ginger" id="gin-ginger"><div class="wrap">
+      <div class="foto notch"><img src="img/trago-ginger.jpg" alt="Copa de gin tonic con hielo y cítrico" width="734" height="1100" loading="lazy"></div>
+      <div><h2>Gin Ginger</h2><p class="desc">Jengibre y cúrcuma aportan energía, un sutil picante y un toque terroso, sobre una base cítrica.</p>
+        <dl><div><dt>Perfil</dt><dd>Vibrante y expresivo</dd></div><div><dt>Notas</dt><dd>Jengibre, cúrcuma y cítricos</dd></div><div><dt>Entrada</dt><dd>Fresca</dd></div><div><dt>Final</dt><dd>Suave, cálido y especiado</dd></div><div><dt>Botella</dt><dd>500 ml, 45% de alcohol</dd></div></dl>
+        <div class="cta"><span class="precio" data-price="ginger">$15.000</span><button type="button" class="add" data-add="ginger">Agregar al pedido</button></div></div>
+      <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica, una lámina de jengibre y cáscara de naranja.</p><p>Retorcé la cáscara sobre la copa para perfumarlo.</p></div>
+        <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Ginger Mule</b>50 ml de gin, jugo de lima, cerveza de jengibre, hielo picado.</li><li><b>Asian Sour</b>50 ml de gin, 25 ml de limón, 20 ml de jarabe de miel, albahaca.</li><li><b>Ginger Smash</b>60 ml de gin, rodajas de jengibre, menta, limón, jarabe de agave.</li></ul></details></div>
+    </div></article>
+    <article class="ficha c-exp" id="gin-exp"><div class="wrap">
+      <div class="foto notch"><img src="img/trago-experimental.jpg" alt="Copa Bodega con gin tonic 0,0%, hielo y moras" width="1000" height="1251" loading="lazy"></div>
+      <div><h2>Gin Experimental 0,0%</h2><p class="desc">La evolución sin alcohol de la casa. Notas frutales de moras sobre un fondo cítrico y herbal, para disfrutar en cualquier momento.</p>
+        <dl><div><dt>Perfil</dt><dd>Frutal, sobre un fondo herbal</dd></div><div><dt>Notas</dt><dd>Moras, cítricos y hierbas</dd></div><div><dt>Ideal para</dt><dd>Brindar sin alcohol</dd></div><div><dt>Botella</dt><dd>500 ml, 0,0% de alcohol</dd></div></dl>
+        <div class="cta"><span class="precio" data-price="exp">$17.000</span><button type="button" class="add" data-add="exp">Agregar al pedido</button></div></div>
+      <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica, moras, limón y menta.</p><p>Dale una palmada suave a la menta para despertar su aroma.</p></div>
+        <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Mystic Sour</b>50 ml de gin 0,0%, 25 ml de limón, 20 ml de jarabe de lavanda, clara de huevo.</li><li><b>Botánico Highball</b>50 ml de gin 0,0%, soda, pepino, albahaca, pimienta negra.</li></ul></details></div>
+    </div></article>
   </div>
-</section>
-<section class="panel g-pink" id="gin-pink">
-  
-  <span class="big" aria-hidden="true">Pink</span><svg class="bot b1" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-hibiscus"/></svg><svg class="bot b2" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-citrico"/></svg>
-  <div class="wrap">
-    <div class="bottle"><img src="img/gin-pink.png" alt="Botella de Gin Pink" width="377" height="860" loading="lazy"></div>
-    <div class="drink"><img src="img/trago-pink.jpg" alt="Copa servida con hielo y frutos rojos" width="734" height="1100" loading="lazy"></div>
-    <div class="txt"><h2>Gin Pink</h2><p>Fresco y aromático. El hibiscus aporta su color natural y un delicado carácter floral, integrado con matices cítricos en un perfil ligero y refrescante.</p><div class="tags"><span>Hibiscus</span><span>Floral</span><span>Cítricos</span></div><div class="meta">500 ml · 45% ABV · La Plata</div><div class="price" data-price="pink">$15.000</div>
-    <button class="btn btn-solid" data-add="pink">Agregar al pedido</button></div>
-  </div>
-</section>
-<section class="panel g-ginger" id="gin-ginger">
-  
-  <svg class="bot b1" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-jengibre"/></svg><svg class="bot b2" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-citrico"/></svg>
-  <div class="wrap">
-    <div class="bottle"><img src="img/gin-ginger.png" alt="Botella de Gin Ginger" width="377" height="860" loading="lazy"></div>
-    <div class="drink"><img src="img/trago-ginger.jpg" alt="Copa servida con hielo y cítrico" width="734" height="1100" loading="lazy"></div>
-    <div class="txt"><h2>Gin Ginger</h2><p>Vibrante y expresivo. Jengibre y cúrcuma aportan energía, un sutil picante y un toque terroso, sobre una base cítrica. Entrada fresca y final suave, cálido y especiado.</p><div class="tags"><span>Jengibre</span><span>Cúrcuma</span><span>Cítricos</span><span>Especiado</span></div><div class="meta">500 ml · 45% ABV · La Plata</div><div class="price" data-price="ginger">$15.000</div>
-    <button class="btn btn-solid" data-add="ginger">Agregar al pedido</button></div>
-  </div>
-</section>
-<section class="panel g-exp" id="gin-exp">
-  
-  <span class="big" aria-hidden="true">0,0%</span><svg class="bot b1" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-menta"/></svg><svg class="bot b2" viewBox="0 0 200 200" aria-hidden="true"><use href="#b-mora"/></svg>
-  <div class="wrap">
-    <div class="bottle"><img src="img/gin-experimental.png" alt="Botella de Gin Experimental 0,0%" width="377" height="860" loading="lazy"></div>
-    <div class="txt"><h2>Gin Experimental 0,0%</h2><p>La evolución sin alcohol de la casa. Notas frutales de moras sobre un fondo cítrico y herbal, para disfrutar el ritual del gin tonic en cualquier momento.</p><div class="tags"><span>Moras</span><span>Cítrico y herbal</span></div><div class="meta">500 ml · 0,0% ABV · La Plata</div><div class="price" data-price="exp">$17.000</div>
-    <button class="btn btn-solid" data-add="exp">Agregar al pedido</button></div>
-  </div>
-</section>
 </main>
 
-<section class="sec serve" id="tragos">
+<section class="sec builder" id="caja">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Cómo servirlo</h2><p>Un gin tonic para cada estilo, con mucho hielo y un tip para lucirte.</p></div>
+    <div class="sec-head rv"><h2>Armá tu pedido</h2><p>Elegí las cantidades y mandanos el pedido por WhatsApp. El pago y la entrega los coordinamos por ahí.</p></div>
+    <div class="rows" id="rows"></div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="saved" id="saved">Tu pedido queda guardado en este dispositivo hasta que lo completes. <button type="button" class="link" id="clear">Vaciar pedido</button></p>
+
+    <form class="checkout" id="checkout" novalidate>
+      <h3>Tus datos</h3>
+      <div class="fields">
+        <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
+        <label>Forma de entrega
+          <select name="entrega" id="entrega">
+            <option>Envío a domicilio</option>
+            <option>Retiro en La Plata</option>
+          </select>
+        </label>
+        <div class="full fields" id="envio" style="padding:0;margin:0">
+          <label class="full">Dirección (calle, número, piso)<input name="direccion" required autocomplete="street-address"></label>
+          <label>Localidad y provincia<input name="localidad" required></label>
+          <label>Código postal<input name="cp" required inputmode="numeric" autocomplete="postal-code"></label>
+        </div>
+        <label class="full">Comentarios (opcional)<textarea name="notas"></textarea></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="btn btn-solid send" id="send">Enviar pedido por WhatsApp</button>
+    </form>
+    <div class="sent" id="sent" role="status" tabindex="-1">
+      <p><b>Abrimos WhatsApp con tu pedido.</b> Acordate de tocar "Enviar" en el chat. ¿Ya lo enviaste?</p>
+      <div class="btns"><button type="button" class="btn btn-solid" id="sent-yes">Sí, empezar de cero</button><button type="button" class="btn btn-line" id="sent-no">Todavía no</button></div>
+    </div>
   </div>
-  <div class="recipes">
-    <div class="recipe r-dry rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-dry"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-dry)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="rgba(233,246,250,.55)"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><circle cx="146" cy="40" r="28" fill="#F7DC5C"/><use href="#b-citrico" x="114" y="8" width="64" height="64" class="gar" stroke="#A97F0B"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Dry</h3><ul><li>Tónica</li><li>Una rodaja de limón</li></ul><p><b>El tip</b>Apretá apenas la rodaja antes de sumarla para liberar su aroma.</p><a href="#gin-dry">Ver el gin</a></div>
-    <div class="recipe r-pink rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-pink"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-pink)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="#F58BA0"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><circle cx="74" cy="66" r="11" fill="#7E1230"/><circle cx="98" cy="60" r="12" fill="#A5193F"/><circle cx="122" cy="66" r="11" fill="#5B1030"/><circle cx="87" cy="76" r="9" fill="#C22A50"/><circle cx="111" cy="77" r="9" fill="#8D1638"/><use href="#b-mora" x="116" y="-6" width="62" height="62" class="gar" stroke="#FFE3EA"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Pink</h3><ul><li>Tónica</li><li>Frutos rojos</li><li>Moras</li></ul><p><b>El tip</b>Usá la fruta congelada: así enfría sin aguar el trago.</p><a href="#gin-pink">Ver el gin</a></div>
-    <div class="recipe r-ginger rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-ginger"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-ginger)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="#FBE08A"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><path d="M150 22C176 34 178 62 158 70C142 76 134 60 148 56C158 54 160 66 152 70" fill="none" stroke="#E2661A" stroke-width="9" stroke-linecap="round"/><path d="M52 20C46 6 60-4 72 4C80-4 94 2 92 14C100 24 90 36 78 32C68 40 52 34 52 20Z" fill="#F6E2A8" stroke="#8A5A17" stroke-width="2"/><path d="M60 14c6 2 8 8 7 14M76 10c3 5 3 10 0 15" fill="none" stroke="#8A5A17" stroke-width="1.6" stroke-linecap="round"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Ginger</h3><ul><li>Tónica</li><li>Una lámina de jengibre</li><li>Cáscara de naranja</li></ul><p><b>El tip</b>Retorcé la cáscara sobre la copa para perfumarlo.</p><a href="#gin-ginger">Ver el gin</a></div>
-    <div class="recipe r-exp rv"><svg class="copa" viewBox="0 0 200 250" aria-hidden="true"><clipPath id="bowl-exp"><path d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/></clipPath><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34Z"/><g clip-path="url(#bowl-exp)"><g class="liq"><path d="M20 72Q60 64 100 72T180 72V170H20Z" fill="#C86A9B"/><rect class="ice" x="62" y="80" width="32" height="32" rx="6" transform="rotate(-14 78 96)"/><rect class="ice" x="102" y="88" width="32" height="32" rx="6" transform="rotate(18 118 104)"/><rect class="ice" x="80" y="118" width="28" height="28" rx="6" transform="rotate(8 94 132)"/></g></g><g class="deco"><use href="#b-menta" x="30" y="-26" width="74" height="74" class="gar" stroke="#2F7A55"/><circle cx="150" cy="42" r="23" fill="#D6E46A"/><use href="#b-citrico" x="124" y="16" width="52" height="52" class="gar" stroke="#6F8416"/><circle cx="84" cy="68" r="11" fill="#4A1F55"/><circle cx="106" cy="66" r="12" fill="#63286C"/><circle cx="96" cy="78" r="9" fill="#381642"/></g><path class="v" d="M46 34C26 96 38 154 100 158C162 154 174 96 154 34M100 158V234M62 238Q100 226 138 238Z"/></svg><h3>Experimental 0,0%</h3><ul><li>Tónica</li><li>Moras</li><li>Limón y menta</li></ul><p><b>El tip</b>Dale una palmada suave a la menta para despertar su aroma.</p><a href="#gin-exp">Ver el gin</a></div>
+</section>
+
+<section class="sec moments" id="momentos">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Estuvimos en la Copa Challenger</h2><p>Primera edición de la Copa Challenger Custodiar Seguridad, en Sierra de la Ventana. Un honor haber sido parte.</p></div>
+    <div class="reels">
+      <div class="reel notch"><img src="img/video-copa.jpg" alt="" width="720" height="1280" loading="lazy"><button type="button" data-video="img/video-copa.mp4" aria-label="Ver el video: La Copa"></button></div>
+      <div class="reel notch"><img src="img/video-lugar.jpg" alt="" width="720" height="1280" loading="lazy"><button type="button" data-video="img/video-lugar.mp4" aria-label="Ver el video: El lugar"></button></div>
+      <div class="reel notch"><img src="img/video-catar.jpg" alt="" width="720" height="1280" loading="lazy"><button type="button" data-video="img/video-catar.mp4" aria-label="Ver el video: La experiencia de catar"></button></div>
+    </div>
+    <div class="fotos">
+      <button type="button" class="mo" aria-label="Ampliar: Entrega de la copa"><img src="img/momento-trofeo.jpg" alt="Entrega de la copa" width="1400" height="934" loading="lazy"></button>
+      <button type="button" class="mo" aria-label="Ampliar: El encuentro entre los árboles"><img src="img/momento-encuentro.jpg" alt="El encuentro entre los árboles" width="1600" height="1067" loading="lazy"></button>
+      <button type="button" class="mo" aria-label="Ampliar: La música de la jornada"><img src="img/momento-musica.jpg" alt="La música de la jornada" width="800" height="1200" loading="lazy"></button>
+    </div>
+    <div class="moments-foot"><p>Gracias a quienes compartieron el día con nosotros.</p><a class="btn" href="https://www.instagram.com/bodega.argentina/" target="_blank" rel="noopener noreferrer">Ver más en Instagram</a></div>
+  </div>
+</section>
+
+<section class="bares" id="bares">
+  <img src="img/momento-barra.jpg" alt="El equipo de Bodega Argentina en su barra" width="1500" height="1146" loading="lazy">
+  <div><h2>Llevá Bodega a tu bar o evento</h2>
+    <p>Llevamos nuestra barra, con nuestro equipo y los gins de la casa. Contanos la fecha y el lugar, y lo coordinamos por WhatsApp.</p>
+    <ul><li><b>La barra</b><span>Armada con la imagen de Bodega Argentina</span></li><li><b>Los tragos</b><span>Preparados en el momento por nuestro equipo</span></li><li><b>Para todos</b><span>Tres gins con alcohol y uno 0,0%</span></li></ul>
+    <a class="btn" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20llevar%20la%20barra%20de%20Bodega%20Argentina%20a%20mi%20evento" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div>
+</section>
+
+<section class="sec merch" id="merch">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Merch</h2><p>Llevá la marca puesta. Remeras, polos y gorras con el logo de Bodega Argentina.</p></div>
+    <div class="products">
+      <article class="card rv">
+        <div class="card-img dos" data-vista="frente"><img class="v-frente" src="img/merch-remera-blanco.jpg" alt="Remera logo blanco, frente" width="1024" height="1536" loading="lazy"><img class="v-espalda" src="img/merch-remera-blanco-espalda.jpg" alt="Remera logo blanco, espalda con el logo chico abajo" width="1024" height="1536" loading="lazy">
+          <div class="vistas" role="group" aria-label="Vista de Remera logo blanco"><button type="button" data-v="frente" aria-pressed="true"><span>Frente</span></button><button type="button" data-v="espalda" aria-pressed="false"><span>Espalda</span></button></div></div>
+        <div class="card-body"><div class="card-top"><h3>Remera logo blanco</h3><div class="specs" data-price="rb">$24.000</div></div>
+          <p>Logo en blanco, al frente y más chico abajo en la espalda.</p>
+          <div class="compra"><label><span class="sr">Talle de Remera logo blanco</span><select id="talle-rb" data-talle="rb"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="rb">Agregar</button></div></div>
+      </article>
+      <article class="card rv">
+        <div class="card-img dos" data-vista="frente"><img class="v-frente" src="img/merch-remera-original.jpg" alt="Remera logo original, frente" width="1024" height="1536" loading="lazy"><img class="v-espalda" src="img/merch-remera-original-espalda.jpg" alt="Remera logo original, espalda con el logo chico abajo" width="1024" height="1536" loading="lazy">
+          <div class="vistas" role="group" aria-label="Vista de Remera logo original"><button type="button" data-v="frente" aria-pressed="true"><span>Frente</span></button><button type="button" data-v="espalda" aria-pressed="false"><span>Espalda</span></button></div></div>
+        <div class="card-body"><div class="card-top"><h3>Remera logo original</h3><div class="specs" data-price="rl">$24.000</div></div>
+          <p>Logo en el azul verdoso de la marca, al frente y más chico abajo en la espalda.</p>
+          <div class="compra"><label><span class="sr">Talle de Remera logo original</span><select id="talle-rl" data-talle="rl"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="rl">Agregar</button></div></div>
+      </article>
+      <article class="card rv">
+        <div class="card-img"><img src="img/merch-polo-azul.jpg" alt="Polo spandex azul" width="1024" height="1536" loading="lazy"></div>
+        <div class="card-body"><div class="card-top"><h3>Polo spandex azul</h3><div class="specs" data-price="pa">$40.000</div></div>
+          <p>Tela elástica, cómoda y ajustada, con el logo en blanco.</p>
+          <div class="compra"><label><span class="sr">Talle de Polo spandex azul</span><select id="talle-pa" data-talle="pa"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="pa">Agregar</button></div></div>
+      </article>
+      <article class="card rv">
+        <div class="card-img"><img src="img/merch-polo-gris.jpg" alt="Polo spandex gris" width="1024" height="1536" loading="lazy"></div>
+        <div class="card-body"><div class="card-top"><h3>Polo spandex gris</h3><div class="specs" data-price="pg">$40.000</div></div>
+          <p>Tela elástica, cómoda y flexible, con el logo en negro.</p>
+          <div class="compra"><label><span class="sr">Talle de Polo spandex gris</span><select id="talle-pg" data-talle="pg"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="pg">Agregar</button></div></div>
+      </article>
+      <article class="card rv">
+        <div class="card-img"><img src="img/merch-gorra-verde.jpg" alt="Gorra verde" width="1024" height="1536" loading="lazy"></div>
+        <div class="card-body"><div class="card-top"><h3>Gorra verde</h3><div class="specs" data-price="gv">$10.000</div></div>
+          <p>Verde claro, con el logo estampado al frente.</p>
+          <div class="compra"><button type="button" class="buy" data-add="gv">Agregar</button></div></div>
+      </article>
+      <article class="card rv">
+        <div class="card-img"><img src="img/merch-gorra-marron.jpg" alt="Gorra marrón" width="1024" height="1536" loading="lazy"></div>
+        <div class="card-body"><div class="card-top"><h3>Gorra marrón</h3><div class="specs" data-price="gm">$10.000</div></div>
+          <p>Marrón suave, con el logo estampado al frente.</p>
+          <div class="compra"><button type="button" class="buy" data-add="gm">Agregar</button></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec nos" id="nosotros">
+  <div class="wrap about">
+    <div class="nos-vid notch"><img src="img/nosotros-destilador.jpg" alt="El destilador de cobre y acero de Bodega Argentina" width="1200" height="1500" loading="lazy"></div>
+    <div><h2 style="margin-bottom:22px">Una bodega como lugar de guarda, creación y encuentro</h2>
+      <p>Bodega Argentina nace en 2025 en La Plata, Buenos Aires, con una premisa clara: un producto de calidad superior y una innovación sin igual en el mundo de los destilados.</p>
+      <p>No seguimos recetas preexistentes. Cada línea es el resultado de una exploración constante de botánicos, perfiles sensoriales y técnicas de destilación lenta.</p>
+      <p>Hoy destilamos nuestros propios gins y trabajamos para sumar vodka, whisky y bebidas de otros productores que compartan nuestros estándares.</p>
+      <span class="sign">Del suelo argentino a tu copa</span></div>
   </div>
 </section>
 
@@ -527,113 +636,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
-
-<section class="sec merch" id="merch">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>Merch</h2><p>Llevá la marca puesta. Remeras, remeras polo spandex y gorras con el logo de Bodega Argentina.</p></div>
-    <div class="products">
-      <article class="card rv">
-        <div class="card-img m1"><img src="img/merch-remera-blanco.jpg" alt="Remera logo blanco - Bodega Argentina" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="card-body"><h3>Remera logo blanco</h3>
-          <p>Remera con el logo de Bodega Argentina estampado en blanco. Un diseño sobrio y limpio, pensado para el uso diario.</p>
-          <div class="specs" data-price="rb">$24.000</div><button class="buy" data-add="rb">Agregar al pedido</button></div>
-      </article>
-      <article class="card rv">
-        <div class="card-img m2"><img src="img/merch-remera-original.jpg" alt="Remera logo original - Bodega Argentina" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="card-body"><h3>Remera logo original</h3>
-          <p>La misma remera con el logo en el azul verdoso de la marca. Simple, elegante y fácil de combinar.</p>
-          <div class="specs" data-price="rl">$24.000</div><button class="buy" data-add="rl">Agregar al pedido</button></div>
-      </article>
-      <article class="card rv">
-        <div class="card-img m5"><img src="img/merch-polo-azul.jpg" alt="Remera polo spandex azul - Bodega Argentina" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="card-body"><h3>Remera polo spandex azul</h3>
-          <p>Remera polo azul de tela elástica spandex con el logo de Bodega Argentina en blanco. De estilo deportivo, cómoda y ajustada, acompaña cada movimiento con un aire elegante.</p>
-          <div class="specs" data-price="pa">$40.000</div><button class="buy" data-add="pa">Agregar al pedido</button></div>
-      </article>
-      <article class="card rv">
-        <div class="card-img m6"><img src="img/merch-polo-gris.jpg" alt="Remera polo spandex gris - Bodega Argentina" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="card-body"><h3>Remera polo spandex gris</h3>
-          <p>Remera polo gris de tela elástica spandex con el logo de Bodega Argentina en negro. De estilo deportivo, cómoda y flexible: una opción versátil para la barra, los eventos y el día a día.</p>
-          <div class="specs" data-price="pg">$40.000</div><button class="buy" data-add="pg">Agregar al pedido</button></div>
-      </article>
-      <article class="card rv">
-        <div class="card-img m3"><img src="img/merch-gorra-verde.jpg" alt="Gorra verde - Bodega Argentina" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="card-body"><h3>Gorra verde</h3>
-          <p>Gorra en verde claro con el logo de Bodega Argentina. Ideal para la barra, los eventos y los días de sol.</p>
-          <div class="specs" data-price="gv">$10.000</div><button class="buy" data-add="gv">Agregar al pedido</button></div>
-      </article>
-      <article class="card rv">
-        <div class="card-img m4"><img src="img/merch-gorra-marron.jpg" alt="Gorra marrón - Bodega Argentina" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="card-body"><h3>Gorra marrón</h3>
-          <p>Gorra en tono marrón suave con el logo de Bodega Argentina. Un tono cálido y fácil de combinar.</p>
-          <div class="specs" data-price="gm">$10.000</div><button class="buy" data-add="gm">Agregar al pedido</button></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec builder" id="caja">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>Armá tu pedido</h2><p>Sumá las botellas y el merch que quieras, en la cantidad que quieras. Completá tus datos y mandanos el pedido por WhatsApp para coordinarlo.</p></div>
-    <div class="rows" id="rows"></div>
-    <p class="status" id="status" aria-live="polite"></p>
-    <p class="saved" id="saved">Tu pedido queda guardado en este dispositivo hasta que lo completes. <button type="button" class="link" id="clear">Vaciar pedido</button></p>
-
-    <form class="checkout" id="checkout" novalidate>
-      <h3>Tus datos</h3>
-      <div class="fields">
-        <label>Nombre<input name="nombre" required autocomplete="given-name"></label>
-        <label>Apellido<input name="apellido" required autocomplete="family-name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Teléfono / WhatsApp<input name="telefono" type="tel" required autocomplete="tel"></label>
-        <label>DNI<input name="dni" inputmode="numeric" autocomplete="off"></label>
-        <label>Forma de entrega
-          <select name="entrega" id="entrega">
-            <option>Envío a domicilio</option>
-            <option>Retiro en La Plata</option>
-          </select>
-        </label>
-        <div class="full fields" id="envio" style="padding:0;margin:0">
-          <label class="full">Dirección (calle y número)<input name="direccion" required autocomplete="street-address"></label>
-          <label>Piso / Depto<input name="piso"></label>
-          <label>Código postal<input name="cp" required inputmode="numeric" autocomplete="postal-code"></label>
-          <label>Localidad<input name="localidad" required autocomplete="address-level2"></label>
-          <label>Provincia<input name="provincia" required autocomplete="address-level1"></label>
-        </div>
-        <label class="full">Comentarios (opcional)<textarea name="notas"></textarea></label>
-      </div>
-      <p class="err" id="err" role="alert"></p>
-      <button type="submit" class="btn btn-solid send" id="send">Enviar pedido por WhatsApp</button>
-    </form>
-    <div class="sent" id="sent" role="status" tabindex="-1">
-      <p><b>Abrimos WhatsApp con tu pedido.</b> Acordate de tocar "Enviar" en el chat. ¿Ya lo enviaste?</p>
-      <div class="btns"><button type="button" class="btn btn-solid" id="sent-yes">Sí, empezar de cero</button><button type="button" class="btn btn-line" id="sent-no">Todavía no</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="banner"><h2><span>Destilado con tiempo,</span> <span>para disfrutar en buena compañía</span></h2></section>
-
-<section class="sec moments" id="momentos">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>Momentos</h2><p>Primera edición de la Copa Challenger Custodiar Seguridad, en Sierra de la Ventana. Un honor haber sido parte.</p></div>
-    <div class="mosaic rv">
-      <div class="mo t"><video muted loop playsinline preload="none" poster="img/momento-copa.jpg" data-src="img/momento-copa.mp4" aria-label="Un jugador sostiene la copa"></video></div>
-      <button type="button" class="mo w" aria-label="Ampliar: Entrega de la copa"><img src="img/momento-trofeo.jpg" alt="Entrega de la copa" width="1400" height="934" loading="lazy"></button>
-      <div class="mo t"><video muted loop playsinline preload="none" poster="img/momento-brindis.jpg" data-src="img/momento-brindis.mp4" aria-label="Dos invitados brindan"></video></div>
-      <button type="button" class="mo w" aria-label="Ampliar: El encuentro entre los árboles"><img src="img/momento-encuentro.jpg" alt="El encuentro entre los árboles" width="1600" height="1067" loading="lazy"></button>
-      <div class="mo t"><video muted loop playsinline preload="none" poster="img/momento-golf.jpg" data-src="img/momento-golf.mp4" aria-label="Un jugador en el green"></video></div>
-      <button type="button" class="mo g" aria-label="Ampliar: El equipo en nuestra barra"><img src="img/momento-barra.jpg" alt="El equipo en nuestra barra" width="1500" height="1146" loading="lazy"></button>
-      <button type="button" class="mo t" aria-label="Ampliar: La música de la jornada"><img src="img/momento-musica.jpg" alt="La música de la jornada" width="800" height="1200" loading="lazy"></button>
-    </div>
-    <div class="moments-foot"><p>Gracias a quienes compartieron el día con nosotros.</p><a class="btn" href="https://www.instagram.com/bodega.argentina/" target="_blank" rel="noopener noreferrer">Ver más en Instagram</a></div>
-  </div>
-</section>
 <dialog id="lb" aria-label="Foto ampliada"><button type="button" aria-label="Cerrar">×</button><img alt=""></dialog>
 
 <style>
-.spotify{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,300px);justify-content:center;align-items:center;justify-items:center;gap:20px 60px;padding:40px 24px;background:var(--brand-dk);text-align:center}
-.spotify h2{color:var(--cream);font-size:clamp(1.8rem,3.2vw,2.5rem);max-width:18ch}
+.spotify{color:var(--brand);display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,300px);justify-content:center;align-items:center;justify-items:center;gap:20px 60px;padding:40px 24px;background:var(--silver);text-align:center}
+.spotify h2{color:var(--brand);font-size:clamp(1.8rem,3.2vw,2.5rem);max-width:18ch}
 .spotify a{display:inline-block;transition:transform .2s}
 .spotify a:hover{transform:scale(1.1)}
 .spotify a img{display:block;width:80px;height:80px}
@@ -651,7 +658,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
   
 <footer>
-  <img src="img/sinfondonegro.png" alt="Bodega Argentina - Destilados y Bebidas" class="foot-logo" width="1446" height="668" loading="lazy">
+  <img src="img/bodegadinfondonegro3.png" alt="Bodega Argentina - Destilados y Bebidas" class="foot-logo" width="1446" height="534" loading="lazy">
   <p class="foot-tag">Del suelo argentino a tu copa</p>
   <p class="foot-loc">La Plata, Buenos Aires, Argentina</p>
   <div class="foot-links">
@@ -659,7 +666,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="mailto:bodegaargentinainfo@gmail.com">bodegaargentinainfo@gmail.com</a>
     <a href="#caja">Armá tu pedido</a>
   </div>
-  <p class="foot-meta">© 2026 BODEGA ARGENTINA - Todos los derechos reservados</p>
+  <p class="foot-meta">© 2025 Bodega Argentina. Todos los derechos reservados.</p>
   <p class="responsible">Prohibida su venta a menores de 18 años. Beber con moderación.</p>
 </footer>
 
@@ -697,44 +704,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {id:'exp',n:'Gin Experimental 0,0%',p:17000,g:'Gins'},
     {id:'rb',n:'Remera logo blanco',p:24000,g:'Merch',s:1},
     {id:'rl',n:'Remera logo original',p:24000,g:'Merch',s:1},
-    {id:'pa',n:'Remera polo spandex azul',p:40000,g:'Merch',s:1},
-    {id:'pg',n:'Remera polo spandex gris',p:40000,g:'Merch',s:1},
+    {id:'pa',n:'Polo spandex azul',p:40000,g:'Merch',s:1},
+    {id:'pg',n:'Polo spandex gris',p:40000,g:'Merch',s:1},
     {id:'gv',n:'Gorra verde',p:10000,g:'Merch'},
     {id:'gm',n:'Gorra marrón',p:10000,g:'Merch'}
   ];
-  var q={},t={},by={},rowsEl=document.getElementById('rows'),bar=document.getElementById('cartbar'),send=document.getElementById('send');
+  var q={},t={},z={},by={},rowsEl=document.getElementById('rows'),bar=document.getElementById('cartbar'),send=document.getElementById('send');
   var order={lines:[],total:0,count:0};
   function fmt(n){return '$'+n.toLocaleString('es-AR')}
   var h='',last='';
   P.forEach(function(x){
-    by[x.id]=x;q[x.id]=0;t[x.id]='M';
-    if(x.g!==last){h+='<h3>'+x.g+'</h3>';last=x.g}
+    by[x.id]=x;q[x.id]=0;t[x.id]='M';z[x.id]={};
+    if(x.g!==last){h+=x.g==='Merch'?'<details id="rows-merch"><summary>Sumar merch</summary><div class="sub">':'';last=x.g}
     h+='<div class="row" data-id="'+x.id+'"><div><span>'+x.n+'</span><small>'+fmt(x.p)+' c/u</small>'+
-      (x.s?'<select aria-label="Talle de '+x.n+'"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>':'')+
+      (x.s?'<small class="zs"></small><select aria-label="Talle de '+x.n+'"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>':'')+
       '</div><div class="qty"><button type="button" data-d="-1" aria-label="Quitar '+x.n+'">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar '+x.n+'">+</button></div></div>';
   });
-  rowsEl.innerHTML=h;
+  rowsEl.innerHTML=h+'</div></details>';
   /* Precios: se cambian solo en la lista P de arriba */
   document.querySelectorAll('[data-price]').forEach(function(e){var x=by[e.dataset.price];if(x)e.textContent=fmt(x.p)});
 
   /* Pedido guardado: productos y talles quedan en el dispositivo; los datos personales, solo mientras la pestaña esté abierta */
   var SAVE='bodega_pedido',SAVE_F='bodega_pedido_datos';
-  function save(){try{localStorage.setItem(SAVE,JSON.stringify({q:q,t:t}))}catch(e){}}
+  /* Cada prenda puede llevar varios talles: z[id]={M:1,L:2} */
+  function talles(x){return ['S','M','L','XL','XXL'].filter(function(k){return z[x.id][k]>0})}
+  function sumar(x){q[x.id]=talles(x).reduce(function(a,k){return a+z[x.id][k]},0)}
+  function elegir(id,v){t[id]=v;
+    var r=rowsEl.querySelector('[data-id="'+id+'"] select'),c=document.querySelector('[data-talle="'+id+'"]');
+    if(r)r.value=v;if(c)c.value=v}
+  function save(){try{localStorage.setItem(SAVE,JSON.stringify({q:q,t:t,z:z}))}catch(e){}}
   (function(){try{var d=JSON.parse(localStorage.getItem(SAVE)||'null');if(!d)return;
     P.forEach(function(x){
       var n=parseInt(d.q&&d.q[x.id],10);if(n>0)q[x.id]=Math.min(n,99);
       var sel=rowsEl.querySelector('[data-id="'+x.id+'"] select');
-      if(sel&&d.t&&d.t[x.id]){sel.value=d.t[x.id];if(sel.selectedIndex<0)sel.value='M';t[x.id]=sel.value}
+      if(sel&&d.t&&d.t[x.id]){sel.value=d.t[x.id];if(sel.selectedIndex<0)sel.value='M';elegir(x.id,sel.value)}
+      if(x.s){var dz=d.z&&d.z[x.id];
+        if(dz)['S','M','L','XL','XXL'].forEach(function(k){var m=parseInt(dz[k],10);if(m>0)z[x.id][k]=Math.min(m,99)});
+        else if(q[x.id])z[x.id][t[x.id]]=q[x.id];
+        sumar(x)}
     })}catch(e){}})();
 
   function update(){
     var count=0,total=0,lines=[];
     P.forEach(function(x){
       var n=q[x.id],row=rowsEl.querySelector('[data-id="'+x.id+'"]');
-      row.querySelector('output').value=n;row.querySelector('output').textContent=n;
-      row.querySelector('button').disabled=n===0;
+      var v=x.s?(z[x.id][t[x.id]]||0):n;row.querySelector('output').value=v;row.querySelector('output').textContent=v;
+      row.querySelector('button').disabled=v===0;
+      if(x.s)row.querySelector('.zs').textContent=talles(x).map(function(k){return z[x.id][k]+' en talle '+k}).join(', ');
       row.classList.toggle('on',n>0);
-      if(n){count+=n;total+=n*x.p;lines.push('- '+n+' x '+x.n+(x.s?' (talle '+t[x.id]+')':'')+' = '+fmt(n*x.p))}
+      if(n){count+=n;total+=n*x.p;if(x.s)talles(x).forEach(function(k){lines.push('- '+z[x.id][k]+' x '+x.n+' (talle '+k+') = '+fmt(z[x.id][k]*x.p))});else lines.push('- '+n+' x '+x.n+' = '+fmt(n*x.p))}
     });
     var st=document.getElementById('status');
     st.innerHTML=count?count+(count===1?' producto':' productos')+' · Total <b>'+fmt(total)+'</b>':'Todavía no cargaste nada. Sumá productos con el botón +.';
@@ -747,7 +765,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   function add(id,d){
     var product=by[id];
-    q[id]=Math.max(0,q[id]+d);update();save();document.getElementById('sent').classList.remove('show');
+    if(product.s){z[id][t[id]]=Math.max(0,(z[id][t[id]]||0)+d);sumar(product)}else q[id]=Math.max(0,q[id]+d);update();save();document.getElementById('sent').classList.remove('show');
     if(d>0){
       try{
         gtag('event','add_to_cart',{
@@ -767,10 +785,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
   }
   rowsEl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)add(b.closest('.row').dataset.id,+b.dataset.d)});
-  rowsEl.addEventListener('change',function(e){if(e.target.tagName==='SELECT'){t[e.target.closest('.row').dataset.id]=e.target.value;update();save()}});
+  rowsEl.addEventListener('change',function(e){if(e.target.tagName==='SELECT'){elegir(e.target.closest('.row').dataset.id,e.target.value);update();save()}});
+  document.querySelectorAll('[data-talle]').forEach(function(c){c.addEventListener('change',function(){elegir(c.dataset.talle,c.value);update();save()})});
   document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
     add(b.dataset.add,1);
-    var o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=by[b.dataset.add].s?'¡Agregado! Elegí el talle en tu pedido':'¡Agregado!';
+    var o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent='¡Agregado!';
     clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o},1800);
   })});
 
@@ -781,17 +800,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function toggleEnvio(){
     var dom=entrega.value==='Envío a domicilio';
     envio.style.display=dom?'':'none';
-    envio.querySelectorAll('input').forEach(function(i){
-      if(i.name!=='piso')i.required=dom;
-    });
+    envio.querySelectorAll('input').forEach(function(i){i.required=dom});
   }
   try{var fd=JSON.parse(sessionStorage.getItem(SAVE_F)||'{}');Object.keys(fd).forEach(function(k){if(form.elements[k])form.elements[k].value=fd[k]})}catch(e){}
   form.addEventListener('input',function(){
-    var d={};new FormData(form).forEach(function(v,k){if(k!=='dni')d[k]=v}); /* el DNI no se guarda */
+    var d={};new FormData(form).forEach(function(v,k){d[k]=v});
     try{sessionStorage.setItem(SAVE_F,JSON.stringify(d))}catch(e){}
   });
   function vaciar(){
-    P.forEach(function(x){q[x.id]=0;t[x.id]='M';var s=rowsEl.querySelector('[data-id="'+x.id+'"] select');if(s)s.value='M'});
+    P.forEach(function(x){q[x.id]=0;z[x.id]={};elegir(x.id,'M')});
     try{localStorage.removeItem(SAVE);sessionStorage.removeItem(SAVE_F)}catch(e){}
     form.reset();toggleEnvio();sent.classList.remove('show');update();
   }
@@ -809,19 +826,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var f=new FormData(form),g=function(k){return (f.get(k)||'').toString().trim()};
     var msg='Hola, quiero hacer este pedido:\n'+order.lines.join('\n')+
       '\nTotal productos: '+fmt(order.total)+
-      '\n\nDATOS DEL CLIENTE'+
-      '\nNombre: '+g('nombre')+' '+g('apellido')+
-      '\nDNI: '+(g('dni')||'-')+
-      '\nEmail: '+g('email')+
-      '\nTeléfono: '+g('telefono')+
+      '\n\nNombre: '+g('nombre')+
       '\nEntrega: '+g('entrega');
     if(g('entrega')==='Envío a domicilio'){
-      msg+='\nDirección: '+g('direccion')+(g('piso')?' ('+g('piso')+')':'')+
-           '\nLocalidad: '+g('localidad')+', '+g('provincia')+
+      msg+='\nDirección: '+g('direccion')+
+           '\nLocalidad: '+g('localidad')+
            '\nCódigo postal: '+g('cp');
     }
     if(g('notas'))msg+='\nComentarios: '+g('notas');
-    /* No enviar a Analytics nombre, DNI, email, teléfono, dirección ni comentarios. */
+    /* No enviar a Analytics nombre, dirección ni comentarios. */
      try{
        gtag('event','generate_lead',{
          currency:'ARS',
@@ -838,34 +851,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 
   update();
+  if(P.some(function(x){return x.g==='Merch'&&q[x.id]}))document.getElementById('rows-merch').open=true;
   window.__productos=by;
   window.__cartItems=function(){var n=0,l=[];P.forEach(function(x){if(q[x.id]){n+=q[x.id];l.push(q[x.id]+' x '+x.n)}});return {n:n,d:l.join(', ')}};
 })();
 </script>
 <script>
-/* Movimiento: cinta, entrada de gins, parallax suave y cabecera */
+/* Entrada suave y cabecera */
 (function(){
-  var words=['Enebro','Hibiscus','Jengibre','Cúrcuma','Cítricos','Moras','Especias','Botánicos','Alambique de cobre','Destilación lenta','Hecho a mano','Gin tonic','Coctelería','Aromas naturales','La Plata'],s='';
-  for(var i=0;i<2;i++)words.forEach(function(w){s+='<span>'+w+'</span>'});
-  document.getElementById('strip').innerHTML=s+s;
-  var panels=document.querySelectorAll('.panel');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-    panels.forEach(function(p){io.observe(p)});
-    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})},{threshold:.08});
-    document.querySelectorAll('.rv').forEach(function(p){io2.observe(p)});
-  }else document.querySelectorAll('.panel,.rv').forEach(function(p){p.classList.add('in')});
-  var hd=document.getElementById('top'),tick=false;
-  function onScroll(){
-    hd.classList.toggle('small',window.scrollY>40);
-    var vh=window.innerHeight;
-    panels.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
-      p.querySelector('.bottle img').style.setProperty('--py',((r.top+r.height/2-vh/2)*-.05).toFixed(1)+'px')});
-    tick=false;
-  }
-  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
-  onScroll();
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+    document.querySelectorAll('.rv').forEach(function(p){io.observe(p)});
+  }else document.querySelectorAll('.rv').forEach(function(p){p.classList.add('in')});
+  var hd=document.getElementById('top');
+  function onScroll(){hd.classList.toggle('small',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  /* Alto real de la cabecera (sin el menú abierto), para que nada quede tapado */
+  function alto(){if(!document.getElementById('nav').classList.contains('open')&&(hd.classList.contains('small')||window.innerWidth<=900))document.documentElement.style.setProperty('--hd',hd.offsetHeight+'px')}
+  if('ResizeObserver' in window)new ResizeObserver(alto).observe(hd);alto();
 })();
+/* Portada, selector y ficha: siempre muestran el mismo gin */
+(function(){
+  var ids=['dry','pink','ginger','exp'],now=0,tr=document.getElementById('track'),
+      bs=[].slice.call(document.querySelectorAll('#picker button')),slides=[].slice.call(tr.children),tm;
+  var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function show(i,mover,ya){now=i;
+    bs.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});
+    slides.forEach(function(x,k){x.inert=k!==i});
+    ids.forEach(function(id,k){document.getElementById('gin-'+id).classList.toggle('on',k===i)});
+    if(mover)tr.scrollTo({left:i*tr.clientWidth,behavior:ya||quieto?'auto':'smooth'})}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){show(i,true)})});
+  tr.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){
+    var i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==now)show(i)},110)},{passive:true});
+  window.addEventListener('resize',function(){tr.scrollTo({left:now*tr.clientWidth,behavior:'auto'})});
+  function hash(){var i=ids.indexOf(location.hash.replace('#gin-',''));if(i>-1){show(i,true,true);document.getElementById('gins').scrollIntoView()}}
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#gin-"]');if(!a)return;e.preventDefault();
+    show(ids.indexOf(a.getAttribute('href').slice(5)),true);document.getElementById('gins').scrollIntoView()});
+  window.addEventListener('hashchange',hash);show(0);hash();
+  if(window.innerWidth>1000)document.querySelectorAll('.mas').forEach(function(d){d.open=true});
+})();
+/* Videos de la Copa: se descargan recién al tocar play */
+document.querySelectorAll('[data-video]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.reel video').forEach(function(v){v.pause()});
+  var v=document.createElement('video');v.src=b.dataset.video;v.controls=true;v.playsInline=true;v.poster=b.previousElementSibling.src;
+  v.setAttribute('aria-label',b.getAttribute('aria-label').replace('Ver el video: ',''));
+  b.parentNode.appendChild(v);b.remove();v.focus();var p=v.play();if(p&&p.catch)p.catch(function(){});
+})});
 </script>
 <script>
 /* Menú, videos y fotos ampliadas */
@@ -885,10 +916,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function empezar(){
     if(!('IntersectionObserver' in window)){if(!manual)play(hv);return}
     new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(on&&!manual)play(hv);else if(!on)hv.pause()}).observe(hv);
-    if(quieto)return;
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-      if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;play(v)}else v.pause()})},{rootMargin:'100px'});
-    document.querySelectorAll('.mosaic video').forEach(function(v){io.observe(v)});
   }
   if(document.documentElement.classList.contains('age-ok'))empezar();else document.addEventListener('edad-ok',empezar,{once:true});
 
@@ -911,7 +938,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var seen={};
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;var id=e.target.id;if(seen[id])return;seen[id]=1;
-      if(e.target.classList.contains('panel')){
+      if(e.target.classList.contains('ficha')){
          var x=(window.__productos||{})[id.replace('gin-','')],product=x&&{id:x.id,name:x.n,price:x.p};
          if(product){
            ev('view_item',{
@@ -928,7 +955,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          }
        }else ev('view_section',{section:id});
     })},{threshold:.3});
-    document.querySelectorAll('.panel,#nosotros,#tragos,#filosofia,#caja,#merch,#momentos').forEach(function(x){io.observe(x)});
+    document.querySelectorAll('.ficha,#nosotros,#filosofia,#caja,#merch,#momentos,#bares').forEach(function(x){io.observe(x)});
   }
 
   document.addEventListener('click',function(e){
@@ -936,13 +963,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(h.indexOf('wa.me')>-1){
       var where='otro';
       if(a.classList.contains('wa'))where='boton_flotante';
-      else if(a.closest('.hero'))where='portada';
+      else if(a.closest('#bares'))where='bares_y_eventos';
       ev('click_whatsapp',{ubicacion:where});
     }else if(h.indexOf('tiendaar.shop')>-1&&a.host!==location.host)ev('click_tienda_online',{ubicacion:a.closest('footer')?'footer':'otro'});
     else if(h.indexOf('instagram.com')>-1)ev('click_instagram');
   });
   /* El evento generate_lead ahora se dispara al enviar el formulario (ver script del pedido) */
 })();
+</script>
+<script>
+/* Merch: ver frente o espalda */
+document.querySelectorAll('.dos').forEach(function(d){
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('.vistas button');
+    var v=b?b.dataset.v:(e.target.tagName==='IMG'?(d.dataset.vista==='frente'?'espalda':'frente'):null);
+    if(!v)return;
+    d.dataset.vista=v;
+    d.querySelectorAll('.vistas button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v)});
+  });
+});
 </script>
 </body>
 </html>
