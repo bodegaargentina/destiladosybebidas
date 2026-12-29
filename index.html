@@ -32,11 +32,13 @@ document.documentElement.classList.add('js',ok?'age-ok':'age-pending')})();
 <meta property="og:title" content="Bodega Argentina | Destilados y Bebidas">
 <meta property="og:description" content="Gins de autor destilados en La Plata. Tradición argentina, destilados con alma.">
 <meta property="og:url" content="https://bodegaargentina.tiendaar.shop/">
-<meta property="og:image" content="https://bodegaargentina.tiendaar.shop/img/compartir.jpg">
+<meta property="og:image" content="https://bodegaargentina.tiendaar.shop/img/compartir-logo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Bodega Argentina, Destilados y Bebidas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314455F'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-weight='700' font-size='40' text-anchor='middle' fill='%23F3EAD3'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono-celular.png">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -263,7 +265,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 
 /* Los cuatro gins: un color por gin. Tocar un nombre o deslizar cambia portada y ficha a la vez */
 .c-dry{--c:#4E6A79;--t:#fff;--b:#F2E9CE;--bt:#38505D}
-.c-pink{--c:#F7ADAF;--t:#4A2530;--b:#4A2530;--bt:#fff}
+.c-pink{--c:#C2475A;--t:#fff;--b:#F2E9CE;--bt:#7A1B2A}
 .c-ginger{--c:#D5C765;--t:#3B3510;--b:#3B3510;--bt:#fff}
 .c-exp{--c:#E6E7E8;--t:#38505D;--b:#4E6A79;--bt:#fff}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -321,6 +323,7 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
 .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:960px;margin:0 auto}
 .reel{--r:22px;position:relative;aspect-ratio:9/16;overflow:hidden;background:#0B2A2C}
 .reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sin-video{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 26px;background:rgba(44,64,75,.88);color:#fff;text-align:center;line-height:1.4}
 .reel button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
 .reel button::before{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;background:var(--cream);transition:transform .25s}
 .reel button::after{content:"";position:absolute;left:50%;top:50%;margin:-12px 0 0 -7px;border:solid transparent;border-width:12px 0 12px 20px;border-left-color:var(--brand)}
@@ -396,6 +399,23 @@ nav{flex-wrap:wrap;justify-content:center;gap:6px 22px;align-items:center}
   .js .rv{opacity:1;transform:none}
 }
 </style>
+<!-- PRECIOS: se cambian SOLO acá, en "price" (sin puntos ni signo $). La página, el pedido y Google los toman de esta lista -->
+<script type="application/ld+json" id="datos">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://bodegaargentina.tiendaar.shop/#marca","name":"Bodega Argentina","description":"Gins de autor destilados en La Plata, Buenos Aires.","url":"https://bodegaargentina.tiendaar.shop/","logo":"https://bodegaargentina.tiendaar.shop/img/bodegadinfondonegro3.png","image":"https://bodegaargentina.tiendaar.shop/img/compartir-logo.jpg","foundingDate":"2025","email":"bodegaargentinainfo@gmail.com","telephone":"+5491123272783","address":{"@type":"PostalAddress","addressLocality":"La Plata","addressRegion":"Buenos Aires","addressCountry":"AR"},"sameAs":["https://www.instagram.com/bodega.argentina/"]},
+{"@type":"WebSite","@id":"https://bodegaargentina.tiendaar.shop/#sitio","name":"Bodega Argentina","url":"https://bodegaargentina.tiendaar.shop/","inLanguage":"es-AR","publisher":{"@id":"https://bodegaargentina.tiendaar.shop/#marca"}},
+{"@type":"Product","sku":"dry","name":"Dry Gin Contemporáneo","offers":{"@type":"Offer","price":15000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#gin-dry"},"image":"https://bodegaargentina.tiendaar.shop/img/gin-dry.png","description":"Gin seco y equilibrado, con notas de enebro, cítricos y especias. 500 ml, 45% de alcohol.","category":"Gins","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"pink","name":"Gin Pink","offers":{"@type":"Offer","price":15000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#gin-pink"},"image":"https://bodegaargentina.tiendaar.shop/img/gin-pink.png","description":"Gin fresco y floral, con el color natural del hibiscus. 500 ml, 45% de alcohol.","category":"Gins","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"ginger","name":"Gin Ginger","offers":{"@type":"Offer","price":15000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#gin-ginger"},"image":"https://bodegaargentina.tiendaar.shop/img/gin-ginger.png","description":"Gin cítrico y vibrante, con jengibre y cúrcuma. 500 ml, 45% de alcohol.","category":"Gins","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"exp","name":"Gin Experimental 0.0% ALC","offers":{"@type":"Offer","price":17000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#gin-exp"},"image":"https://bodegaargentina.tiendaar.shop/img/gin-experimental.png","description":"Gin sin alcohol, con notas de moras, cítricos y hierbas. 500 ml, 0.0% ALC.","category":"Gins","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"rb","name":"Remera logo blanco","offers":{"@type":"Offer","price":24000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#merch"},"image":"https://bodegaargentina.tiendaar.shop/img/merch-remera-blanco.jpg","description":"Remera con el logo en blanco, al frente y en la espalda.","category":"Merch","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"rl","name":"Remera logo original","offers":{"@type":"Offer","price":24000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#merch"},"image":"https://bodegaargentina.tiendaar.shop/img/merch-remera-original.jpg","description":"Remera con el logo en el azul verdoso de la marca, al frente y en la espalda.","category":"Merch","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"pa","name":"Polo spandex azul","offers":{"@type":"Offer","price":40000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#merch"},"image":"https://bodegaargentina.tiendaar.shop/img/merch-polo-azul.jpg","description":"Polo de tela elástica con el logo en blanco.","category":"Merch","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"pg","name":"Polo spandex gris","offers":{"@type":"Offer","price":40000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#merch"},"image":"https://bodegaargentina.tiendaar.shop/img/merch-polo-gris.jpg","description":"Polo de tela elástica con el logo en negro.","category":"Merch","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"gv","name":"Gorra verde","offers":{"@type":"Offer","price":10000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#merch"},"image":"https://bodegaargentina.tiendaar.shop/img/merch-gorra-verde.jpg","description":"Gorra verde claro con el logo estampado al frente.","category":"Merch","brand":{"@type":"Brand","name":"Bodega Argentina"}},
+{"@type":"Product","sku":"gm","name":"Gorra marrón","offers":{"@type":"Offer","price":10000,"priceCurrency":"ARS","availability":"https://schema.org/InStock","url":"https://bodegaargentina.tiendaar.shop/#merch"},"image":"https://bodegaargentina.tiendaar.shop/img/merch-gorra-marron.jpg","description":"Gorra marrón suave con el logo estampado al frente.","category":"Merch","brand":{"@type":"Brand","name":"Bodega Argentina"}}
+]}
+</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -450,23 +470,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="track" id="track" tabindex="-1">
     <div class="slide c-dry"><div class="wrap">
       <div><h2>Dry Gin Contemporáneo</h2><p class="frase">Seco y equilibrado, con el enebro al frente.</p>
-        <div class="cta"><span class="precio" data-price="dry">$15.000</span><button type="button" class="add" data-add="dry">Agregar</button><a class="ver" href="#gin-dry">Ver ficha</a></div></div>
+        <div class="cta"><span class="precio" data-price="dry"></span><button type="button" class="add" data-add="dry">Agregar</button><a class="ver" href="#gin-dry">Ver ficha</a></div></div>
       <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-citrico"/></svg><picture><source srcset="img/gin-dry.avif" type="image/avif"><img src="img/gin-dry.png" alt="Botella de Dry Gin Contemporáneo" width="377" height="860" loading="lazy"></picture></div>
     </div></div>
     <div class="slide c-pink"><div class="wrap">
       <div><h2>Gin Pink</h2><p class="frase">Fresco y floral, con el color natural del hibiscus.</p>
-        <div class="cta"><span class="precio" data-price="pink">$15.000</span><button type="button" class="add" data-add="pink">Agregar</button><a class="ver" href="#gin-pink">Ver ficha</a></div></div>
+        <div class="cta"><span class="precio" data-price="pink"></span><button type="button" class="add" data-add="pink">Agregar</button><a class="ver" href="#gin-pink">Ver ficha</a></div></div>
       <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-hibiscus"/></svg><picture><source srcset="img/gin-pink.avif" type="image/avif"><img src="img/gin-pink.png" alt="Botella de Gin Pink" width="377" height="860" loading="lazy"></picture></div>
     </div></div>
     <div class="slide c-ginger"><div class="wrap">
       <div><h2>Gin Ginger</h2><p class="frase">Cítrico y vibrante, con el picante sutil del jengibre.</p>
-        <div class="cta"><span class="precio" data-price="ginger">$15.000</span><button type="button" class="add" data-add="ginger">Agregar</button><a class="ver" href="#gin-ginger">Ver ficha</a></div></div>
+        <div class="cta"><span class="precio" data-price="ginger"></span><button type="button" class="add" data-add="ginger">Agregar</button><a class="ver" href="#gin-ginger">Ver ficha</a></div></div>
       <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-jengibre"/></svg><picture><source srcset="img/gin-ginger.avif" type="image/avif"><img src="img/gin-ginger.png" alt="Botella de Gin Ginger" width="377" height="860" loading="lazy"></picture></div>
     </div></div>
     <div class="slide c-exp"><div class="wrap">
-      <div><h2>Gin Experimental 0,0%</h2><p class="frase">Todo el ritual del gin tonic, sin alcohol.</p>
-        <div class="cta"><span class="precio" data-price="exp">$17.000</span><button type="button" class="add" data-add="exp">Agregar</button><a class="ver" href="#gin-exp">Ver ficha</a></div></div>
-      <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-menta"/></svg><picture><source srcset="img/gin-experimental.avif" type="image/avif"><img src="img/gin-experimental.png" alt="Botella de Gin Experimental 0,0%" width="377" height="860" loading="lazy"></picture></div>
+      <div><h2>Gin Experimental 0.0% ALC</h2><p class="frase">Todo el ritual del gin tonic, sin alcohol.</p>
+        <div class="cta"><span class="precio" data-price="exp"></span><button type="button" class="add" data-add="exp">Agregar</button><a class="ver" href="#gin-exp">Ver ficha</a></div></div>
+      <div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-menta"/></svg><picture><source srcset="img/gin-experimental.avif" type="image/avif"><img src="img/gin-experimental.png" alt="Botella de Gin Experimental 0.0% ALC" width="377" height="860" loading="lazy"></picture></div>
     </div></div>
   </div>
 </section>
@@ -478,7 +498,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="foto notch"><img src="img/trago-dry.jpg" alt="Copa de gin tonic con hielo y cítrico" width="619" height="1100" loading="lazy"></div>
       <div><h2>Dry Gin Contemporáneo</h2><p class="desc">El enebro se expresa con claridad entre notas cítricas y especiadas. De estructura firme, es ideal para coctelería clásica y propuestas modernas.</p>
         <dl><div><dt>Perfil</dt><dd>Seco, limpio y equilibrado</dd></div><div><dt>Notas</dt><dd>Enebro, cítricos y especias</dd></div><div><dt>Ideal para</dt><dd>Coctelería clásica y moderna</dd></div><div><dt>Botella</dt><dd>500 ml, 45% de alcohol</dd></div></dl>
-        <div class="cta"><span class="precio" data-price="dry">$15.000</span><button type="button" class="add" data-add="dry">Agregar al pedido</button></div></div>
+        <div class="cta"><span class="precio" data-price="dry"></span><button type="button" class="add" data-add="dry">Agregar al pedido</button></div></div>
       <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica y una rodaja de limón.</p><p>Apretá apenas la rodaja antes de sumarla para liberar su aroma.</p></div>
         <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Martini Seco</b>60 ml de gin, 10 ml de vermú seco, aceituna o twist de limón.</li><li><b>Negroni</b>30 ml de gin, 30 ml de Campari, 30 ml de vermú rosso, cáscara de naranja.</li><li><b>Bramble</b>50 ml de gin, 20 ml de jugo de limón, 15 ml de jarabe, licor de mora.</li></ul></details></div>
     </div></article>
@@ -486,7 +506,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="foto notch"><img src="img/trago-pink.jpg" alt="Copa de gin tonic con hielo y frutos rojos" width="734" height="1100" loading="lazy"></div>
       <div><h2>Gin Pink</h2><p class="desc">El hibiscus aporta su color natural y un delicado carácter floral, integrado con matices cítricos en un perfil ligero y refrescante.</p>
         <dl><div><dt>Perfil</dt><dd>Fresco, ligero y aromático</dd></div><div><dt>Notas</dt><dd>Hibiscus, flores y cítricos</dd></div><div><dt>Color</dt><dd>Natural, del hibiscus</dd></div><div><dt>Botella</dt><dd>500 ml, 45% de alcohol</dd></div></dl>
-        <div class="cta"><span class="precio" data-price="pink">$15.000</span><button type="button" class="add" data-add="pink">Agregar al pedido</button></div></div>
+        <div class="cta"><span class="precio" data-price="pink"></span><button type="button" class="add" data-add="pink">Agregar al pedido</button></div></div>
       <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica, frutos rojos y moras.</p><p>Usá la fruta congelada: así enfría sin aguar el trago.</p></div>
         <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Rosita Spritz</b>40 ml de gin, soda, jugo de arándano, rodaja de lima.</li><li><b>Flor de Jazmín</b>50 ml de gin, 20 ml de jugo de limón, 15 ml de jarabe de rosas, clara de huevo.</li><li><b>Pink Collins</b>50 ml de gin, 25 ml de jugo de limón, 20 ml de jarabe, soda, flores comestibles.</li></ul></details></div>
     </div></article>
@@ -494,17 +514,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="foto notch"><img src="img/trago-ginger.jpg" alt="Copa de gin tonic con hielo y cítrico" width="734" height="1100" loading="lazy"></div>
       <div><h2>Gin Ginger</h2><p class="desc">Jengibre y cúrcuma aportan energía, un sutil picante y un toque terroso, sobre una base cítrica.</p>
         <dl><div><dt>Perfil</dt><dd>Vibrante y expresivo</dd></div><div><dt>Notas</dt><dd>Jengibre, cúrcuma y cítricos</dd></div><div><dt>Entrada</dt><dd>Fresca</dd></div><div><dt>Final</dt><dd>Suave, cálido y especiado</dd></div><div><dt>Botella</dt><dd>500 ml, 45% de alcohol</dd></div></dl>
-        <div class="cta"><span class="precio" data-price="ginger">$15.000</span><button type="button" class="add" data-add="ginger">Agregar al pedido</button></div></div>
+        <div class="cta"><span class="precio" data-price="ginger"></span><button type="button" class="add" data-add="ginger">Agregar al pedido</button></div></div>
       <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica, una lámina de jengibre y cáscara de naranja.</p><p>Retorcé la cáscara sobre la copa para perfumarlo.</p></div>
         <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Ginger Mule</b>50 ml de gin, jugo de lima, cerveza de jengibre, hielo picado.</li><li><b>Asian Sour</b>50 ml de gin, 25 ml de limón, 20 ml de jarabe de miel, albahaca.</li><li><b>Ginger Smash</b>60 ml de gin, rodajas de jengibre, menta, limón, jarabe de agave.</li></ul></details></div>
     </div></article>
     <article class="ficha c-exp" id="gin-exp"><div class="wrap">
-      <div class="foto notch"><img src="img/trago-experimental.jpg" alt="Copa Bodega con gin tonic 0,0%, hielo y moras" width="1000" height="1251" loading="lazy"></div>
-      <div><h2>Gin Experimental 0,0%</h2><p class="desc">La evolución sin alcohol de la casa. Notas frutales de moras sobre un fondo cítrico y herbal, para disfrutar en cualquier momento.</p>
-        <dl><div><dt>Perfil</dt><dd>Frutal, sobre un fondo herbal</dd></div><div><dt>Notas</dt><dd>Moras, cítricos y hierbas</dd></div><div><dt>Ideal para</dt><dd>Brindar sin alcohol</dd></div><div><dt>Botella</dt><dd>500 ml, 0,0% de alcohol</dd></div></dl>
-        <div class="cta"><span class="precio" data-price="exp">$17.000</span><button type="button" class="add" data-add="exp">Agregar al pedido</button></div></div>
+      <div class="foto notch"><img src="img/trago-experimental.jpg" alt="Copa Bodega con gin tonic 0.0% ALC, hielo y moras" width="1000" height="1251" loading="lazy"></div>
+      <div><h2>Gin Experimental 0.0% ALC</h2><p class="desc">La evolución sin alcohol de la casa. Notas frutales de moras sobre un fondo cítrico y herbal, para disfrutar en cualquier momento.</p>
+        <dl><div><dt>Perfil</dt><dd>Frutal, sobre un fondo herbal</dd></div><div><dt>Notas</dt><dd>Moras, cítricos y hierbas</dd></div><div><dt>Ideal para</dt><dd>Brindar sin alcohol</dd></div><div><dt>Botella</dt><dd>500 ml, 0.0% ALC</dd></div></dl>
+        <div class="cta"><span class="precio" data-price="exp"></span><button type="button" class="add" data-add="exp">Agregar al pedido</button></div></div>
       <div class="lado"><div class="gt notch"><h3>Su gin tonic</h3><p>Tónica, moras, limón y menta.</p><p>Dale una palmada suave a la menta para despertar su aroma.</p></div>
-        <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Mystic Sour</b>50 ml de gin 0,0%, 25 ml de limón, 20 ml de jarabe de lavanda, clara de huevo.</li><li><b>Botánico Highball</b>50 ml de gin 0,0%, soda, pepino, albahaca, pimienta negra.</li></ul></details></div>
+        <details class="mas"><summary>Más tragos con este gin</summary><ul><li><b>Mystic Sour</b>50 ml de gin 0.0% ALC, 25 ml de limón, 20 ml de jarabe de lavanda, clara de huevo.</li><li><b>Botánico Highball</b>50 ml de gin 0.0% ALC, soda, pepino, albahaca, pimienta negra.</li></ul></details></div>
     </div></article>
   </div>
 </main>
@@ -564,7 +584,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <img src="img/momento-barra.jpg" alt="El equipo de Bodega Argentina en su barra" width="1500" height="1146" loading="lazy">
   <div><h2>Llevá Bodega Argentina a tu bar o evento</h2>
     <p>Llevamos nuestra barra, con nuestro equipo y los gins de la casa. Contanos la fecha y el lugar, y lo coordinamos por WhatsApp.</p>
-    <ul><li><b>La barra</b><span>Armada con la imagen de Bodega Argentina</span></li><li><b>Los tragos</b><span>Preparados en el momento por nuestro equipo</span></li><li><b>Para todos</b><span>Tres gins con alcohol y uno 0,0%</span></li></ul>
+    <ul><li><b>La barra</b><span>Armada con la imagen de Bodega Argentina</span></li><li><b>Los tragos</b><span>Preparados en el momento por nuestro equipo</span></li><li><b>Para todos</b><span>Tres gins con alcohol y uno 0.0% ALC</span></li></ul>
     <a class="btn" href="https://wa.me/5491123272783?text=Hola%2C%20quiero%20llevar%20la%20barra%20de%20Bodega%20Argentina%20a%20mi%20evento" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div>
 </section>
 
@@ -575,38 +595,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <article class="card rv">
         <div class="card-img dos" data-vista="frente"><img class="v-frente" src="img/merch-remera-blanco.jpg" alt="Remera logo blanco, frente" width="1024" height="1536" loading="lazy"><img class="v-espalda" src="img/merch-remera-blanco-espalda.jpg" alt="Remera logo blanco, espalda con el logo chico abajo" width="1024" height="1536" loading="lazy">
           <div class="vistas" role="group" aria-label="Vista de Remera logo blanco"><button type="button" data-v="frente" aria-pressed="true"><span>Frente</span></button><button type="button" data-v="espalda" aria-pressed="false"><span>Espalda</span></button></div></div>
-        <div class="card-body"><div class="card-top"><h3>Remera logo blanco</h3><div class="specs" data-price="rb">$24.000</div></div>
+        <div class="card-body"><div class="card-top"><h3>Remera logo blanco</h3><div class="specs" data-price="rb"></div></div>
           <p>Logo en blanco, al frente y más chico abajo en la espalda.</p>
           <div class="compra"><label><span class="sr">Talle de Remera logo blanco</span><select id="talle-rb" data-talle="rb"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="rb">Agregar</button></div></div>
       </article>
       <article class="card rv">
         <div class="card-img dos" data-vista="frente"><img class="v-frente" src="img/merch-remera-original.jpg" alt="Remera logo original, frente" width="1024" height="1536" loading="lazy"><img class="v-espalda" src="img/merch-remera-original-espalda.jpg" alt="Remera logo original, espalda con el logo chico abajo" width="1024" height="1536" loading="lazy">
           <div class="vistas" role="group" aria-label="Vista de Remera logo original"><button type="button" data-v="frente" aria-pressed="true"><span>Frente</span></button><button type="button" data-v="espalda" aria-pressed="false"><span>Espalda</span></button></div></div>
-        <div class="card-body"><div class="card-top"><h3>Remera logo original</h3><div class="specs" data-price="rl">$24.000</div></div>
+        <div class="card-body"><div class="card-top"><h3>Remera logo original</h3><div class="specs" data-price="rl"></div></div>
           <p>Logo en el azul verdoso de la marca, al frente y más chico abajo en la espalda.</p>
           <div class="compra"><label><span class="sr">Talle de Remera logo original</span><select id="talle-rl" data-talle="rl"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="rl">Agregar</button></div></div>
       </article>
       <article class="card rv">
         <div class="card-img"><img src="img/merch-polo-azul.jpg" alt="Polo spandex azul" width="1024" height="1536" loading="lazy"></div>
-        <div class="card-body"><div class="card-top"><h3>Polo spandex azul</h3><div class="specs" data-price="pa">$40.000</div></div>
+        <div class="card-body"><div class="card-top"><h3>Polo spandex azul</h3><div class="specs" data-price="pa"></div></div>
           <p>Tela elástica, cómoda y ajustada, con el logo en blanco.</p>
           <div class="compra"><label><span class="sr">Talle de Polo spandex azul</span><select id="talle-pa" data-talle="pa"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="pa">Agregar</button></div></div>
       </article>
       <article class="card rv">
         <div class="card-img"><img src="img/merch-polo-gris.jpg" alt="Polo spandex gris" width="1024" height="1536" loading="lazy"></div>
-        <div class="card-body"><div class="card-top"><h3>Polo spandex gris</h3><div class="specs" data-price="pg">$40.000</div></div>
+        <div class="card-body"><div class="card-top"><h3>Polo spandex gris</h3><div class="specs" data-price="pg"></div></div>
           <p>Tela elástica, cómoda y flexible, con el logo en negro.</p>
           <div class="compra"><label><span class="sr">Talle de Polo spandex gris</span><select id="talle-pg" data-talle="pg"><option value="S">Talle S</option><option value="M" selected>Talle M</option><option value="L">Talle L</option><option value="XL">Talle XL</option><option value="XXL">Talle XXL</option></select></label><button type="button" class="buy" data-add="pg">Agregar</button></div></div>
       </article>
       <article class="card rv">
         <div class="card-img"><img src="img/merch-gorra-verde.jpg" alt="Gorra verde" width="1024" height="1536" loading="lazy"></div>
-        <div class="card-body"><div class="card-top"><h3>Gorra verde</h3><div class="specs" data-price="gv">$10.000</div></div>
+        <div class="card-body"><div class="card-top"><h3>Gorra verde</h3><div class="specs" data-price="gv"></div></div>
           <p>Verde claro, con el logo estampado al frente.</p>
           <div class="compra"><button type="button" class="buy" data-add="gv">Agregar</button></div></div>
       </article>
       <article class="card rv">
         <div class="card-img"><img src="img/merch-gorra-marron.jpg" alt="Gorra marrón" width="1024" height="1536" loading="lazy"></div>
-        <div class="card-body"><div class="card-top"><h3>Gorra marrón</h3><div class="specs" data-price="gm">$10.000</div></div>
+        <div class="card-body"><div class="card-top"><h3>Gorra marrón</h3><div class="specs" data-price="gm"></div></div>
           <p>Marrón suave, con el logo estampado al frente.</p>
           <div class="compra"><button type="button" class="buy" data-add="gm">Agregar</button></div></div>
       </article>
@@ -643,18 +663,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .spotify h2{color:var(--brand);font-size:clamp(1.8rem,3.2vw,2.5rem);max-width:18ch}
 .spotify a{display:inline-block;transition:transform .2s}
 .spotify a:hover{transform:scale(1.1)}
-.spotify a img{display:block;width:80px;height:80px}
+.spotify a svg{display:block;width:80px;height:80px}
 .spotify .qr{display:block;width:170px;max-width:100%;background:#fff;padding:8px;border-radius:4px}
-@media(max-width:700px){.spotify{grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:auto}}
+@media(max-width:700px){.spotify{grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:auto}.spotify .solo-pc{display:none}}
 </style>
 
 <section class="spotify" aria-label="Lista de Spotify">
   <h2>Poné play mientras disfrutás tu gin</h2>
   <a href="https://open.spotify.com/playlist/5DwW8l1DATKj7iaLC7ueJc?si=610f6adf45664578" target="_blank" rel="noopener noreferrer" aria-label="Abrir la lista en Spotify">
-    <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify">
+    <svg viewBox="0 0 24 24" fill="#1ED760" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
   </a>
-  <h2>Escaneá acá</h2>
-  <img class="qr" src="img/codigospotify1.png" alt="Código QR para escuchar la lista en Spotify" loading="lazy">
+  <h2 class="solo-pc">Escaneá acá</h2>
+  <img class="qr solo-pc" src="img/codigospotify1.png" alt="Código QR para escuchar la lista en Spotify" loading="lazy">
 </section>
   
 <footer>
@@ -666,7 +686,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="mailto:bodegaargentinainfo@gmail.com">bodegaargentinainfo@gmail.com</a>
     <a href="#caja">Armá tu pedido</a>
   </div>
-  <p class="foot-meta">© 2025 Bodega Argentina. Todos los derechos reservados.</p>
+  <p class="foot-meta">© Bodega Argentina, desde 2025. Todos los derechos reservados.</p>
   <p class="responsible">Prohibida su venta a menores de 18 años. Beber con moderación.</p>
 </footer>
 
@@ -697,17 +717,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 /* Pedido libre: gins + merch + datos del cliente */
 (function(){
   var WA='5491123272783';
+  /* Los precios salen de la lista PRECIOS, al principio de la página */
+  var PRECIO={};JSON.parse(document.getElementById('datos').textContent)['@graph'].forEach(function(x){if(x['@type']==='Product')PRECIO[x.sku]=x.offers.price});
   var P=[
-    {id:'dry',n:'Dry Gin Contemporáneo',p:15000,g:'Gins'},
-    {id:'pink',n:'Gin Pink',p:15000,g:'Gins'},
-    {id:'ginger',n:'Gin Ginger',p:15000,g:'Gins'},
-    {id:'exp',n:'Gin Experimental 0,0%',p:17000,g:'Gins'},
-    {id:'rb',n:'Remera logo blanco',p:24000,g:'Merch',s:1},
-    {id:'rl',n:'Remera logo original',p:24000,g:'Merch',s:1},
-    {id:'pa',n:'Polo spandex azul',p:40000,g:'Merch',s:1},
-    {id:'pg',n:'Polo spandex gris',p:40000,g:'Merch',s:1},
-    {id:'gv',n:'Gorra verde',p:10000,g:'Merch'},
-    {id:'gm',n:'Gorra marrón',p:10000,g:'Merch'}
+    {id:'dry',n:'Dry Gin Contemporáneo',p:PRECIO.dry,g:'Gins'},
+    {id:'pink',n:'Gin Pink',p:PRECIO.pink,g:'Gins'},
+    {id:'ginger',n:'Gin Ginger',p:PRECIO.ginger,g:'Gins'},
+    {id:'exp',n:'Gin Experimental 0.0% ALC',p:PRECIO.exp,g:'Gins'},
+    {id:'rb',n:'Remera logo blanco',p:PRECIO.rb,g:'Merch',s:1},
+    {id:'rl',n:'Remera logo original',p:PRECIO.rl,g:'Merch',s:1},
+    {id:'pa',n:'Polo spandex azul',p:PRECIO.pa,g:'Merch',s:1},
+    {id:'pg',n:'Polo spandex gris',p:PRECIO.pg,g:'Merch',s:1},
+    {id:'gv',n:'Gorra verde',p:PRECIO.gv,g:'Merch'},
+    {id:'gm',n:'Gorra marrón',p:PRECIO.gm,g:'Merch'}
   ];
   var q={},t={},z={},by={},rowsEl=document.getElementById('rows'),bar=document.getElementById('cartbar'),send=document.getElementById('send');
   var order={lines:[],total:0,count:0};
@@ -721,7 +743,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '</div><div class="qty"><button type="button" data-d="-1" aria-label="Quitar '+x.n+'">−</button><output>0</output><button type="button" data-d="1" aria-label="Agregar '+x.n+'">+</button></div></div>';
   });
   rowsEl.innerHTML=h+'</div></details>';
-  /* Precios: se cambian solo en la lista P de arriba */
+  /* Escribe cada precio en su lugar */
   document.querySelectorAll('[data-price]').forEach(function(e){var x=by[e.dataset.price];if(x)e.textContent=fmt(x.p)});
 
   /* Pedido guardado: productos y talles quedan en el dispositivo; los datos personales, solo mientras la pestaña esté abierta */
@@ -895,7 +917,8 @@ document.querySelectorAll('[data-video]').forEach(function(b){b.addEventListener
   document.querySelectorAll('.reel video').forEach(function(v){v.pause()});
   var v=document.createElement('video');v.src=b.dataset.video;v.controls=true;v.playsInline=true;v.poster=b.previousElementSibling.src;
   v.setAttribute('aria-label',b.getAttribute('aria-label').replace('Ver el video: ',''));
-  b.parentNode.appendChild(v);b.remove();v.focus();var p=v.play();if(p&&p.catch)p.catch(function(){});
+  var caja=b.parentNode;v.addEventListener('error',function(){v.remove();caja.insertAdjacentHTML('beforeend','<p class="sin-video" role="status">Este video no está disponible por ahora.</p>')});
+  caja.appendChild(v);b.remove();v.focus();var p=v.play();if(p&&p.catch)p.catch(function(){});
 })});
 </script>
 <script>
@@ -932,7 +955,6 @@ document.querySelectorAll('[data-video]').forEach(function(b){b.addEventListener
   function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
   var yes=document.getElementById('age-yes');
   if(yes)yes.addEventListener('click',function(){ev('age_verified')});
-  try{if(localStorage.getItem('bodega_age_verified')==='yes')ev('age_verified',{returning:true})}catch(e){}
 
   if('IntersectionObserver' in window){
     var seen={};
@@ -967,6 +989,7 @@ document.querySelectorAll('[data-video]').forEach(function(b){b.addEventListener
       ev('click_whatsapp',{ubicacion:where});
     }else if(h.indexOf('tiendaar.shop')>-1&&a.host!==location.host)ev('click_tienda_online',{ubicacion:a.closest('footer')?'footer':'otro'});
     else if(h.indexOf('instagram.com')>-1)ev('click_instagram');
+    else if(h.indexOf('open.spotify.com')>-1)ev('click_spotify');
   });
   /* El evento generate_lead ahora se dispara al enviar el formulario (ver script del pedido) */
 })();
